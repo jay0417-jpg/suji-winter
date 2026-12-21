@@ -1216,7 +1216,7 @@ function openRoom(L,demo){
   el.innerHTML=`<div class="rdecor">${roomDecor(night)}</div><div class="rstage"></div>
    <div class="rtop"><h2>내 고양이 방</h2><span class="rn">${ids.length}마리${demo?' · 체험':''}</span><button class="rx" aria-label="방에서 나가기">✕</button></div>
    ${ids.length?`<p class="rhint">고양이를 눌러 쓰다듬고, 바닥을 누르면 간식을 놓아요</p>`:''}
-   <div class="rbar">${ids.length?'<button data-r="yarn">🧶 털실 굴리기</button><button data-r="wake">🔔 모두 깨우기</button>':''}</div>
+   <div class="rbar">${ids.length?'<button data-r="yarn">🧶 털실 굴리기</button>':''}</div>
    ${ids.length?'':`<div class="rempty"><p><b>아직 방에 고양이가 없어요</b><br>시험 연습에서 챕터 단어를 다 맞히면 고양이가 이 방으로 놀러 와요.</p><button data-r="demo">체험용 고양이 구경하기</button><small>체험용 고양이는 저장되지 않아요.</small></div>`}`;
   document.body.append(el);document.body.style.overflow='hidden';
   const stage=el.querySelector('.rstage');
@@ -1228,7 +1228,7 @@ function openRoom(L,demo){
     if(Math.random()<.2){cat.st='sleep';cat.t=4+Math.random()*8}
     b.onclick=e=>{e.stopPropagation();petCat(cat)};RM.cats.push(cat)});
   el.querySelector('.rx').onclick=closeRoom;
-  el.querySelector('.rbar').onclick=e=>{const a=e.target.closest('[data-r]');if(!a)return;e.stopPropagation();if(a.dataset.r==='yarn')throwYarn();else RM.cats.forEach(c=>{if(c.st==='sleep')wakeCat(c,'냥?!')})};
+  el.querySelector('.rbar').onclick=e=>{const a=e.target.closest('[data-r]');if(!a)return;e.stopPropagation();if(a.dataset.r==='yarn')throwYarn()};
   const dm=el.querySelector('[data-r="demo"]');if(dm)dm.onclick=e=>{e.stopPropagation();openRoom(L,true)};
   el.addEventListener('click',e=>{if(!RM||e.target.closest('button'))return;const r=el.getBoundingClientRect(),fy=(e.clientY-r.top)/r.height;
     if(fy<ROOM_FT-.03||fy>ROOM_FB+.04||!RM.cats.length)return;dropTreat((e.clientX-r.left)/r.width,Math.min(1,Math.max(0,(fy-ROOM_FT)/(ROOM_FB-ROOM_FT))))});
