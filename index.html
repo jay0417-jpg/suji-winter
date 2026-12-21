@@ -369,6 +369,10 @@ a{color:inherit}
 .rtreat svg{animation:rdrop .35s ease-out}
 @keyframes rdrop{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.rc.walk .rcb,.rc.run .rcb,.rc .lg,.rc .tl{animation:none!important}}
+/* 시험 연습 잠금 */
+.lockic{font-size:64px;line-height:1;margin-bottom:8px}
+.medal.lk b{color:#9a9a9a;font-size:12px}
+.btn3.lkb{opacity:.75}
 /* ---------- 고양이가 물어오는 단어 · 생선 · 가구 (실험판) ---------- */
 .rbadge{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:10px;background:#fff;color:#d6457f;font-style:normal;font-size:13px;animation:rpulse 1.4s infinite}
 @keyframes rpulse{50%{transform:scale(1.12)}}
@@ -836,10 +840,10 @@ const getSet=(k,d)=>new Set(store.get(k,d||[]));
 function mark(L,x,ok){const kk=`known:${L}`,mk=`miss:${L}`,known=getSet(kk),miss=getSet(mk),k=wkey(x);
   if(ok){known.add(k);miss.delete(k)}else{known.delete(k);miss.add(k)}store.set(kk,[...known]);store.set(mk,[...miss])}
 /* 진행 막대는 시험 연습에서 맞힌 단어만 세요 (카드 "알아요"는 안 세요) */
-function passMark(L,x,ok){if(!ok)return;const pk=`passed:${L}`,ps=getSet(pk);ps.add(wkey(x));store.set(pk,[...ps])}
+function passMark(L,x,ok){if(!ok||wordLocked(L,x))return;const pk=`passed:${L}`,ps=getSet(pk);ps.add(wkey(x));store.set(pk,[...ps])}
 /* 막대가 다 차면(챕터 단어를 시험에서 한 번씩 다 맞히면) 그 챕터 고양이를 줘요. 새로 만난 챕터 id 목록을 돌려줘요 */
 function awardFull(L,sets){const got=getMedals(L),ps=getSet(`passed:${L}`),out=[];
-  sets.forEach(s=>{if(!got[s.id]&&s.words.length&&s.words.every(x=>ps.has(wkey(x)))){got[s.id]=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();out.push(s)}});
+  sets.forEach(s=>{if(!got[s.id]&&s.words.length&&!setLocked(L,s.id)&&s.words.every(x=>ps.has(wkey(x)))){got[s.id]=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();out.push(s)}});
   if(out.length)store.set(medalKey(L),got);return out}
 function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
@@ -917,7 +921,7 @@ function medalBoard(L,all){
     :`${given?`사탕 ${given}개를 받았어요. `:''}다음 사탕까지 고양이 ${left}마리 남았어요.`;
   const cr=`<div class="candy"><div class="cdots" aria-hidden="true">${Array.from({length:slots},(_,k)=>`<span class="${k<given?'got':k<candy?'on':''}">${IC.candy}</span>`).join('')}</div><div class="ctx"><p><b>고양이 ${CANDY}마리마다 사탕 1개!</b><br>${msg}</p>${candy?`<small>받은 사탕 ${given}개 · 받을 수 있는 사탕 ${owe}개</small>`:''}${owe?`<button class="btn3 cgive" data-candy="${owe}">사탕 주기 (선생님)</button>`:''}</div></div>`;
   return `<section class="box medals"><div class="mh"><h3>내 고양이 도감</h3><span>${n} / ${all.length}</span><button class="btn3 roomgo" data-room>🏠 고양이 방${roomBadge(L)}</button></div><p class="mt">시험 연습에서 챕터 단어를 한 번씩 다 맞혀 막대를 꽉 채우면 그 챕터의 고양이를 만날 수 있어요. 챕터마다 한 마리씩이에요.</p>${cr}<p class="devn"><b>고양이는 지금 이 기기에만 저장돼요.</b> 다른 폰·태블릿·컴퓨터나 다른 브라우저에서 열면 보이지 않아요. 방문 기록(캐시)을 지우거나 시크릿 모드로 열어도 사라질 수 있으니, 늘 같은 기기로 공부하세요.</p>
-   <div class="mgrid">${all.map(x=>{const i=catIndex(L,x.id),on=!!got[x.id];return `<button class="medal ${on?'on':''}" data-medal="${esc(x.id)}" aria-label="${esc(lab(x))} ${on?catName(i):'아직 못 만남'}">${catSvg(i,on)}<b>${on?esc(catName(i)):'???'}</b><small>${esc(lab(x).replace('Chapter ','Ch.'))}</small></button>`}).join('')}</div></section>`;
+   <div class="mgrid">${all.map(x=>{const i=catIndex(L,x.id),on=!!got[x.id];return `<button class="medal ${on?'on':setLocked(L,x.id)?'lk':''}" data-medal="${esc(x.id)}" aria-label="${esc(lab(x))} ${on?catName(i):'아직 못 만남'}">${catSvg(i,on)}<b>${on?esc(catName(i)):setLocked(L,x.id)?'🔒 '+lockWhen(L,x.id,1)+'부터':'???'}</b><small>${esc(lab(x).replace('Chapter ','Ch.'))}</small></button>`}).join('')}</div></section>`;
 }
 const toast=m=>{const el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),4500)};
 const IC={
@@ -1006,7 +1010,7 @@ function level(s,L){
       const n=w.words.length,full=w.sets.some(x=>gotM[x.id]),nk=full?n:w.words.filter(x=>passed.has(wkey(x))).length,mn=getSet(`miss:${L}`).size;
       voc=`<section class="box voc"><div class="vh"><div><h3>${pre(w)?'단어 예습':when+' 단어시험 범위'}</h3><p>${esc(w.unit)} 단어장 · ${pre(w)?'어휘 수업 단어예요. 미리 익혀 두세요.':'수업 시간에 이 챕터 예습으로 단어시험을 봐요. 미리 외워 오세요!'}</p></div><div class="cnt"><b>${n}</b><small>단어</small></div></div>
         <div class="meter"><i style="width:${Math.round(nk/n*100)}%"></i></div><span class="mt">시험 연습에서 맞힌 단어 ${nk} / ${n}${full?' · 고양이 만남!':' · 다 채우면 고양이를 만나요'}</span>
-        <div class="two"><button class="btn3" data-prac="card">${IC.cards}카드로 외우기</button><button class="btn3 wh" data-prac="quiz">${IC.pen}시험 연습</button></div>
+        <div class="two"><button class="btn3" data-prac="card">${IC.cards}카드로 외우기</button>${w.sets[0]&&setLocked(L,w.sets[0].id)?`<button class="btn3 wh lkb" data-prac="quiz">🔒 ${lockWhen(L,w.sets[0].id,1)}부터 시험</button>`:`<button class="btn3 wh" data-prac="quiz">${IC.pen}시험 연습</button>`}</div>
         <div class="links"><button class="lnk" data-prac="miss">내 오답 단어장${mn?` <b>${mn}</b>`:''}</button><button class="lnk" data-prac="list">단어 목록</button><button class="lnk" data-prac="pick">다른 챕터 복습</button></div></section>`;
     } else if(canReview){
       const mn=getSet(`miss:${L}`).size;
@@ -1049,6 +1053,7 @@ function overlay(){
   if(p.mode==='pick')html=pickView(L,w);
   else if(p.mode==='list')html=listView(words,name);
   else if(!words.length)html=shell(0,'',`<div class="pmid endv"><h2>${p.src==='__miss'?'오답 단어가 없어요!':'단어가 없어요'}</h2><p class="psub">${p.src==='__miss'?'카드에서 "아직 몰라요"를 누르거나 시험 연습에서 틀린 단어가 여기에 모여요.':''}</p></div>`,`<button class="btn3 full" data-a="close">닫기</button>`);
+  else if(p.mode==='quiz'&&quizLockId(L,w,p.src))html=lockView(L,w,quizLockId(L,w,p.src));
   else if(p.mode==='quiz'){p.setId=p.src==='__miss'?null:(p.src||(w.sets.length===1?w.sets[0].id:null));p.set=p.setId?w.all.find(x=>x.id===p.setId):null;html=quizView(L,words,name)}
   else html=cardView(L,words,name);
   ov.innerHTML=`<div class="prac" role="dialog" aria-modal="true">${html}</div>`;
@@ -1162,6 +1167,7 @@ app.addEventListener('click',e=>{
   const cg=e.target.closest('[data-candy]');if(cg&&st.cx){candyDlg(st.cx.L,+cg.dataset.candy);return}
   const md2=e.target.closest('[data-medal]');if(md2&&st.cx){const L=st.cx.L,got=getMedals(L),id=md2.dataset.medal,w=getRound(st.cx.s,L,st.sel),set=w&&w.all.find(x=>x.id===id);if(!set)return;
     if(got[id]){const d=got[id].split('-');toast(`${catName(catIndex(L,id))} · ${lab(set)} · ${+d[1]}/${+d[2]}에 만났어요`)}
+    else if(setLocked(L,id)){st.prac={mode:'card',src:id,i:0,flip:false,q:null};overlay();toast(`${lab(set)} 시험 연습은 ${lockWhen(L,id)}부터 열려요. 단어 카드는 지금 미리 볼 수 있어요`)}
     else{st.prac={mode:'quiz',src:id,i:0,flip:false,q:null};overlay();toast(`${lab(set)} 시험 연습에서 단어를 다 맞혀 막대를 채우면 이 칸의 고양이를 만날 수 있어요`)}}
 });
 document.addEventListener('keydown',e=>{
@@ -1518,6 +1524,29 @@ function mouseTick(dt){
     if(d<.01){m.moving=false;m.wait=6+Math.random()*10}else{const k=Math.min(1,.2*dt/d);m.x+=dx*k;m.v+=dv*k}}
   else{m.wait-=dt;if(m.wait<0)mouseGo(false)}
   place(m.el,m.x,m.v,.34,11,.55);m.el.firstChild.style.transform=m.dir>0?'scaleX(-1)':'';m.el.classList.toggle('go',m.moving);
+}
+
+/* ---------- 시험 연습 잠금 ----------
+   시험 연습(= 고양이 보상)은 지난 회차 · 이번 회차 · 다음 단어시험 회차까지만 열려 있어요.
+   그보다 뒤 회차는 자물쇠가 걸려요. 단어 카드·단어 목록은 언제나 미리 볼 수 있어요.
+   "다음"은 달력 주가 아니라 단어시험이 있는 다음 회차예요 (Supple·단어시험 없는 회차는 건너뛰어요). */
+const hasVocRound=(L,j)=>{const c=(PLAN[L].reading||[])[j];return !!c&&c[0]!=='*'&&!NOVOC.includes(ROUNDS[j].n)};
+function quizMax(L){const ci=curIdx();for(let j=ci+1;j<ROUNDS.length;j++)if(hasVocRound(L,j))return j;return ROUNDS.length-1}
+const roundOf=(L,id)=>(PLAN[L].reading||[]).indexOf(id);
+const setLocked=(L,id)=>roundOf(L,id)>quizMax(L);
+/* 열리는 날: 그 회차 바로 앞 단어시험 회차가 "이번 회차"가 되는 날 (앞 회차가 끝난 다음 날) */
+function unlockDate(L,id){
+  const r=roundOf(L,id);let pv=-1;for(let j=r-1;j>=0;j--)if(hasVocRound(L,j)){pv=j;break}
+  if(pv<=0)return null;const d=new Date(ROUNDS[pv-1].e);d.setDate(d.getDate()+1);return d;
+}
+const lockWhen=(L,id,short)=>{const d=unlockDate(L,id);return d?(short?md(d):mdw(d)):'나중에'};
+/* 단어가 잠긴 챕터에만 들어 있으면 시험에서 맞혀도 막대에 안 세요 (오답 단어장 시험으로 미리 채우는 것도 막아요) */
+function wordLocked(L,x){const k=wkey(x),in_=((VOC&&VOC[L])||[]).filter(s=>s.book!=='UVR'&&s.words.some(y=>wkey(y)===k));return in_.length>0&&in_.every(s=>setLocked(L,s.id))}
+const quizLockId=(L,w,src)=>{if(src==='__miss')return null;const id=src||(w.sets[0]&&w.sets[0].id);return id&&setLocked(L,id)?id:null};
+function lockView(L,w,id){
+  const set=w.all.find(x=>x.id===id)||((VOC&&VOC[L])||[]).find(x=>x.id===id),nm=set?lab(set):'이 챕터';
+  return shell(0,'',`<div class="pmid endv"><div class="lockic" aria-hidden="true">🔒</div><h2>아직 시험을 볼 수 없어요</h2><p class="psub">${esc(nm)} 시험 연습은 <b>${lockWhen(L,id)}</b>부터 열려요.<br>단어 카드로 미리 외워 두는 건 지금도 할 수 있어요!</p></div>`,
+   `<div class="g2"><button class="btn3 wh" data-a="close">닫기</button><button class="btn3" data-a="card">카드로 외우기</button></div>`);
 }
 
 VOC=VOCDATA;const gifted=gift();render();
