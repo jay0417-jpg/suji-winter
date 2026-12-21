@@ -328,7 +328,7 @@ a{color:inherit}
 #room button[data-r]{border:0;border-radius:16px;min-height:50px;padding:10px 16px;background:#fff;color:#7a4a1f;font:400 18px "Jua",sans-serif;box-shadow:0 4px 0 #e2c39b;cursor:pointer}
 #room button[data-r]:active{transform:translateY(4px);box-shadow:none}
 .rempty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:300;width:min(88vw,360px);background:#fff8ec;border-radius:22px;padding:20px;text-align:center;color:#6a4320;box-shadow:0 5px 0 #e8c9a0;font-family:"Noto Sans KR",sans-serif}
-.rempty p{margin:0 0 12px;line-height:1.6}.rempty b{font:400 21px "Jua",sans-serif}.rempty small{display:block;margin-top:10px;opacity:.7}
+.rempty p{margin:0;line-height:1.6}.rempty b{font:400 21px "Jua",sans-serif}.rempty small{display:block;margin-top:10px;opacity:.7}
 #room .rempty button[data-r]{background:#ffb547;color:#4a2c00;box-shadow:0 4px 0 #d98a1c}
 /* 고양이 */
 .rc{position:absolute;left:0;top:0;border:0;background:none;padding:0;cursor:pointer;transform-origin:50% 95%;will-change:transform}
@@ -1224,17 +1224,17 @@ function roomDecor(night){
   <svg class="rplant" viewBox="0 0 80 120" aria-hidden="true"><g fill="#4bb36a"><ellipse cx="40" cy="40" rx="10" ry="30"/><ellipse cx="22" cy="54" rx="9" ry="24" transform="rotate(-30 22 54)"/><ellipse cx="58" cy="54" rx="9" ry="24" transform="rotate(30 58 54)"/></g><path d="M18 76h44l-6 40H24Z" fill="#e2805a"/><rect x="14" y="72" width="52" height="10" rx="4" fill="#c96a46"/></svg>
   <svg class="rbed" viewBox="0 0 120 50" aria-hidden="true"><ellipse cx="60" cy="30" rx="58" ry="20" fill="#7aa8ff"/><ellipse cx="60" cy="26" rx="44" ry="13" fill="#c9dbff"/></svg>`;
 }
-function openRoom(L,demo){
+function openRoom(L){
   closeRoom();
   const sets=((VOC&&VOC[L])||[]).filter(s=>s.book!=='UVR'),got=getMedals(L);
-  const ids=demo?sets.slice(0,8).map(s=>s.id):sets.filter(s=>got[s.id]).map(s=>s.id);
+  const ids=sets.filter(s=>got[s.id]).map(s=>s.id);
   const hr=new Date().getHours(),night=hr>=19||hr<6;
   const el=document.createElement('div');el.id='room';el.className=night?'night':'';el.setAttribute('role','dialog');el.setAttribute('aria-label','고양이 방');
   el.innerHTML=`<div class="rdecor">${roomDecor(night)}</div><div class="rstage"></div>
-   <div class="rtop"><h2>내 고양이 방</h2><span class="rn">${ids.length}마리${demo?' · 체험':''}</span><button class="rx" aria-label="방에서 나가기">✕</button></div>
+   <div class="rtop"><h2>내 고양이 방</h2><span class="rn">${ids.length}마리</span><button class="rx" aria-label="방에서 나가기">✕</button></div>
    ${ids.length?`<p class="rhint">고양이를 눌러 쓰다듬고, 바닥을 누르면 간식을 놓아요</p>`:''}
    <div class="rbar">${ids.length?'<button data-r="yarn">🧶 털실 굴리기</button>':''}</div>
-   ${ids.length?'':`<div class="rempty"><p><b>아직 방에 고양이가 없어요</b><br>시험 연습에서 챕터 단어를 다 맞히면 고양이가 이 방으로 놀러 와요.</p><button data-r="demo">체험용 고양이 구경하기</button><small>체험용 고양이는 저장되지 않아요.</small></div>`}`;
+   ${ids.length?'':`<div class="rempty"><p><b>아직 방에 고양이가 없어요</b><br>시험 연습에서 챕터 단어를 다 맞히면 고양이가 이 방으로 놀러 와요.</p></div>`}`;
   document.body.append(el);document.body.style.overflow='hidden';
   const stage=el.querySelector('.rstage');
   RM={el,stage,L,cats:[],treats:[],yarn:null,last:performance.now(),raf:0};
@@ -1246,11 +1246,10 @@ function openRoom(L,demo){
     b.onclick=e=>{e.stopPropagation();petCat(cat)};RM.cats.push(cat)});
   el.querySelector('.rx').onclick=closeRoom;
   el.querySelector('.rbar').onclick=e=>{const a=e.target.closest('[data-r]');if(!a)return;e.stopPropagation();if(a.dataset.r==='yarn')throwYarn()};
-  const dm=el.querySelector('[data-r="demo"]');if(dm)dm.onclick=e=>{e.stopPropagation();openRoom(L,true)};
   el.addEventListener('click',e=>{if(!RM||e.target.closest('button'))return;const r=el.getBoundingClientRect(),fy=(e.clientY-r.top)/r.height;
     if(fy<ROOM_FT-.03||fy>ROOM_FB+.04||!RM.cats.length)return;dropTreat((e.clientX-r.left)/r.width,Math.min(1,Math.max(0,(fy-ROOM_FT)/(ROOM_FB-ROOM_FT))))});
   document.addEventListener('keydown',roomKey);window.addEventListener('hashchange',closeRoom);
-  roomFetchInit(L,demo);
+  roomFetchInit(L);
   RM.raf=requestAnimationFrame(roomTick);
   setTimeout(()=>el.querySelector('.rx').focus(),30);
 }
@@ -1382,9 +1381,8 @@ function letterText(L,ww){
   return `이번 주 단어시험 범위는 ${w.unit}이야. 시험 연습에서 ${n}개 중 ${pk}개 맞혔어. ${tail}`;
 }
 const LETTER_SVG='<svg viewBox="0 0 40 30" aria-hidden="true"><rect x="3" y="4" width="34" height="22" rx="3" fill="#fff" stroke="#c9a36d" stroke-width="2"/><path d="M3 6 L20 17 L37 6" fill="none" stroke="#ff6fa8" stroke-width="2.4"/></svg>';
-function roomFetchInit(L,demo){
-  RM.demo=!!demo;
-  RM.f=demo?{pend:2,fish:12,furn:[],retry:[],recent:[]}:fetchState(L);
+function roomFetchInit(L){
+  RM.f=fetchState(L);
   const free=RM.cats.slice().sort(()=>Math.random()-.5);
   for(let j=0;j<RM.f.pend&&j<free.length;j++)giveHold(free[j]);
   if(!RM.cats.length)return;
@@ -1393,10 +1391,10 @@ function roomFetchInit(L,demo){
   roomFurnish();roomChip();
 }
 function giveHold(c){furnLeave(c);c.hold='word';c.st='idle';c.chase=null;c.t=.5;c.b.classList.remove('sleep');const s=document.createElement('span');s.className='rhold';s.innerHTML=LETTER_SVG;c.b.querySelector('.rcb').append(s);c.b.classList.add('holding')}
-function fsave(){if(!RM.demo)store.set(fKey(RM.L),RM.f)}
+function fsave(){store.set(fKey(RM.L),RM.f)}
 function roomChip(){
   const n=RM.cats.filter(c=>c.hold).length,f=RM.f;
-  RM.el.querySelector('.rn').innerHTML=`${RM.cats.length}마리${RM.demo?' · 체험':''} · 🐟 ${f.fish}${n?` · 💌${n}`:''}`;
+  RM.el.querySelector('.rn').innerHTML=`${RM.cats.length}마리 · 🐟 ${f.fish}${n?` · 💌${n}`:''}`;
   const sb=RM.el.querySelector('[data-r="shop"]');if(sb)sb.classList.toggle('can',canBuy(f));
   const h=RM.el.querySelector('.rhint');if(h)h.textContent=n?'입에 편지를 물고 있는 고양이를 눌러 보세요!':'고양이를 눌러 쓰다듬고, 바닥을 누르면 간식을 놓아요';
 }
