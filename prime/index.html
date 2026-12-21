@@ -369,6 +369,62 @@ a{color:inherit}
 .rtreat svg{animation:rdrop .35s ease-out}
 @keyframes rdrop{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.rc.walk .rcb,.rc.run .rcb,.rc .lg,.rc .tl{animation:none!important}}
+/* ---------- 고양이가 물어오는 단어 · 생선 · 가구 (실험판) ---------- */
+.rbadge{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:10px;background:#fff;color:#d6457f;font-style:normal;font-size:13px;animation:rpulse 1.4s infinite}
+@keyframes rpulse{50%{transform:scale(1.12)}}
+.rc .rhold{position:absolute;left:6%;top:47%;width:22%;pointer-events:none;animation:rwig 1.2s infinite ease-in-out;transform-origin:50% 0}
+.rc .rhold svg{display:block;width:100%;height:auto}
+.rc.holding::after{content:"!";position:absolute;left:22%;top:-6%;font:400 22px "Jua",sans-serif;color:#fff;background:#ff6fa8;width:28px;height:28px;line-height:30px;border-radius:50%;text-align:center;animation:rbounce 1s infinite}
+@keyframes rwig{50%{transform:rotate(8deg)}}
+@keyframes rbounce{50%{transform:translateY(-6px)}}
+#room button[data-r="shop"].can{background:#ffb547;color:#4a2c00;box-shadow:0 4px 0 #d98a1c;animation:rpulse 1.4s infinite}
+.rmodal{position:absolute;inset:0;z-index:400;display:grid;place-items:center;background:rgba(60,40,20,.35);padding:16px}
+.rcard{width:min(92vw,420px);max-height:92vh;overflow:auto;background:#fff8ec;border-radius:24px;padding:18px 18px 20px;box-shadow:0 6px 0 #e8c9a0;text-align:center;color:#5a3a1a;font-family:"Noto Sans KR",sans-serif;animation:rpop .3s ease-out}
+@keyframes rpop{from{transform:scale(.85);opacity:0}}
+.rch{display:flex;align-items:center;gap:10px;text-align:left}
+.rch p{margin:0;font:400 18px/1.4 "Jua",sans-serif}
+.rface{flex:none;width:54px}.rface svg{display:block;width:100%}
+.rword{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 4px;font:900 30px "Nunito",sans-serif;color:#3a2a1a;word-break:break-word}
+.rspk{border:0;background:#ffe2a8;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;flex:none}
+.rq{margin:4px 0 10px;font-weight:700;color:#8a6a4a}
+.ropts{display:grid;gap:8px}
+.ropts button{border:2px solid #ecd3ad;background:#fff;border-radius:14px;padding:12px;font:700 16px/1.35 "Noto Sans KR",sans-serif;color:#4a3420;cursor:pointer;text-align:left}
+.ropts button.ok{background:#dff6e5;border-color:#2fbf71}
+.ropts button.no{background:#ffe3e3;border-color:#ff6b6b}
+.ropts button:disabled{cursor:default}
+.rres{margin:14px 0 8px;font:400 19px/1.45 "Jua",sans-serif}.rres small{font-size:14px;color:#8a6a4a}
+.rletter{background:#fff;border:2px dashed #f2b6c8;border-radius:16px;padding:12px 14px;text-align:left;margin-bottom:12px}
+.rletter b{font:400 16px "Jua",sans-serif;color:#d6457f}.rletter p{margin:6px 0 0;line-height:1.6;font-size:15px}
+.rok{border:0;border-radius:16px;min-height:50px;padding:10px 22px;background:#ff6fa8;color:#fff;font:400 18px "Jua",sans-serif;box-shadow:0 4px 0 #d6457f;cursor:pointer;margin-top:6px}
+.rok.wh{background:#fff;color:#7a4a1f;box-shadow:0 4px 0 #e2c39b}
+.rok:active{transform:translateY(4px);box-shadow:none}
+.rsub{margin:6px 0 12px;color:#8a6a4a;line-height:1.5}
+.rsh{margin:2px 0 0;font:400 24px "Jua",sans-serif}
+.rshop{display:grid;gap:8px;text-align:left}
+.rsi{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #ecd3ad;border-radius:16px;padding:8px 10px}
+.rsi.own{background:#f6efe4;border-style:dashed}
+.rsi .rsp{flex:none;width:56px;height:48px;display:grid;place-items:center}.rsi .rsp svg{max-width:100%;max-height:100%}
+.rsi div{flex:1;min-width:0}.rsi b{display:block;font:400 17px "Jua",sans-serif}.rsi small{color:#8a6a4a;font-size:13px;line-height:1.4}
+.rsi button{flex:none;border:0;border-radius:12px;padding:9px 12px;background:#ffb547;color:#4a2c00;font:400 16px "Jua",sans-serif;box-shadow:0 3px 0 #d98a1c;cursor:pointer}
+.rsi button:disabled{background:#eee;color:#aaa;box-shadow:none;cursor:default}
+.rsi em{flex:none;font-style:normal;color:#2fbf71;font:400 15px "Jua",sans-serif}
+/* 바닥 가구 */
+.rf{position:absolute;transform:translate(-50%,-88%);cursor:pointer}.rf svg{display:block;width:100%;height:auto;overflow:visible}
+.rf-bowl{transform:translate(-50%,-100%)}
+.rf-perch{left:6%;top:13%;width:min(34vw,250px);transform:none;pointer-events:none}
+.rf-bowl .fish{animation:rswim 4s infinite ease-in-out}.rf-bowl .fish.fast{animation-duration:.5s}
+@keyframes rswim{50%{transform:translateX(-10px)}}
+.rf-scratch.on .scr{animation:rscr .3s infinite}
+@keyframes rscr{50%{opacity:1}}
+.rc.scratch .rcb{transform:rotate(-24deg) translateY(-6%);transform-origin:70% 95%}
+.rc.scratch .lg1,.rc.scratch .lg2{animation:rleg .16s infinite alternate}
+.rc.hid{visibility:hidden}
+.rmouse{position:absolute;left:0;top:0;transform-origin:50% 100%;pointer-events:none}
+.rmouse svg{display:block;width:100%;height:auto}
+.rmouse.go svg{animation:rbob .12s infinite alternate}
+.fresh{animation:rpop .6s ease-out}
+.rf.fresh::after{content:"✨";position:absolute;right:-10px;top:-14px;font-size:22px;animation:rsay 2s forwards}
+.rbar{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -842,7 +898,7 @@ function medalBoard(L,all){
     :n>=all.length?(given?'도감을 다 채우고 사탕도 다 받았어요!':'도감을 다 채웠어요!')
     :`${given?`사탕 ${given}개를 받았어요. `:''}다음 사탕까지 고양이 ${left}마리 남았어요.`;
   const cr=`<div class="candy"><div class="cdots" aria-hidden="true">${Array.from({length:slots},(_,k)=>`<span class="${k<given?'got':k<candy?'on':''}">${IC.candy}</span>`).join('')}</div><div class="ctx"><p><b>고양이 ${CANDY}마리마다 사탕 1개!</b><br>${msg}</p>${candy?`<small>받은 사탕 ${given}개 · 받을 수 있는 사탕 ${owe}개</small>`:''}${owe?`<button class="btn3 cgive" data-candy="${owe}">사탕 주기 (선생님)</button>`:''}</div></div>`;
-  return `<section class="box medals"><div class="mh"><h3>내 고양이 도감</h3><span>${n} / ${all.length}</span><button class="btn3 roomgo" data-room>🏠 고양이 방</button></div><p class="mt">시험 연습에서 챕터 단어를 한 번씩 다 맞혀 막대를 꽉 채우면 그 챕터의 고양이를 만날 수 있어요. 챕터마다 한 마리씩이에요.</p>${cr}<p class="devn"><b>고양이는 지금 이 기기에만 저장돼요.</b> 다른 폰·태블릿·컴퓨터나 다른 브라우저에서 열면 보이지 않아요. 방문 기록(캐시)을 지우거나 시크릿 모드로 열어도 사라질 수 있으니, 늘 같은 기기로 공부하세요.</p>
+  return `<section class="box medals"><div class="mh"><h3>내 고양이 도감</h3><span>${n} / ${all.length}</span><button class="btn3 roomgo" data-room>🏠 고양이 방${roomBadge(L)}</button></div><p class="mt">시험 연습에서 챕터 단어를 한 번씩 다 맞혀 막대를 꽉 채우면 그 챕터의 고양이를 만날 수 있어요. 챕터마다 한 마리씩이에요.</p>${cr}<p class="devn"><b>고양이는 지금 이 기기에만 저장돼요.</b> 다른 폰·태블릿·컴퓨터나 다른 브라우저에서 열면 보이지 않아요. 방문 기록(캐시)을 지우거나 시크릿 모드로 열어도 사라질 수 있으니, 늘 같은 기기로 공부하세요.</p>
    <div class="mgrid">${all.map(x=>{const i=catIndex(L,x.id),on=!!got[x.id];return `<button class="medal ${on?'on':''}" data-medal="${esc(x.id)}" aria-label="${esc(lab(x))} ${on?catName(i):'아직 못 만남'}">${catSvg(i,on)}<b>${on?esc(catName(i)):'???'}</b><small>${esc(lab(x).replace('Chapter ','Ch.'))}</small></button>`}).join('')}</div></section>`;
 }
 const toast=m=>{const el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),4500)};
@@ -1000,7 +1056,7 @@ function quizView(L,words,name){
   const p=st.prac,key=words.map(wkey).join('#');
   if(!p.q||p.q.key!==key)p.q={key,order:shuffle(words.length),i:0,res:[],shown:null,full:true};
   const q=p.q,n=q.order.length,ok=q.res.filter(r=>r.ok).length;
-  if(q.i>=n){
+  if(q.i>=n){if(!q.fb&&n>=5){q.fb=1;fetchBonus(L)}
     const wrong=q.res.filter(r=>!r.ok),pc=Math.round(ok/n*100);
     let medal='';
     const nc=q.newCats||[];q.award=nc.length>0;
@@ -1177,6 +1233,7 @@ function openRoom(L,demo){
   el.addEventListener('click',e=>{if(!RM||e.target.closest('button'))return;const r=el.getBoundingClientRect(),fy=(e.clientY-r.top)/r.height;
     if(fy<ROOM_FT-.03||fy>ROOM_FB+.04||!RM.cats.length)return;dropTreat((e.clientX-r.left)/r.width,Math.min(1,Math.max(0,(fy-ROOM_FT)/(ROOM_FB-ROOM_FT))))});
   document.addEventListener('keydown',roomKey);window.addEventListener('hashchange',closeRoom);
+  roomFetchInit(L,demo);
   RM.raf=requestAnimationFrame(roomTick);
   setTimeout(()=>el.querySelector('.rx').focus(),30);
 }
@@ -1184,19 +1241,22 @@ function closeRoom(){if(!RM)return;cancelAnimationFrame(RM.raf);RM.el.remove();R
 function roomKey(e){if(e.key==='Escape')closeRoom()}
 function say(cat,txt){const s=document.createElement('span');s.className='rsay';s.textContent=txt;cat.b.append(s);setTimeout(()=>s.remove(),1800)}
 function heart(cat){const h=document.createElement('span');h.className='rheart';h.textContent='♥';h.style.left=(35+Math.random()*30)+'%';cat.b.append(h);setTimeout(()=>h.remove(),1300)}
-function wakeCat(cat,txt){cat.st='idle';cat.t=1+Math.random();cat.b.classList.remove('sleep');say(cat,txt)}
+function wakeCat(cat,txt){furnLeave(cat);cat.st='idle';cat.t=1+Math.random();cat.b.classList.remove('sleep');say(cat,txt)}
 function petCat(cat){
-  if(cat.st==='sleep'){wakeCat(cat,'냥…?');return}
-  cat.st='idle';cat.t=1.5+Math.random();cat.chase=null;
+  if(cat.hold){openFetch(cat);return}
+  if(cat.st==='sleep'){cat.spot=null;wakeCat(cat,'냥…?');return}
+  if(cat.st==='box'){furnLeave(cat);cat.st='idle';cat.t=1.5;say(cat,'깜짝이야 냥!');return}
+  if(cat.st==='perch'){heart(cat);say(cat,'창밖 구경 중이야 냥~');return}
+  furnLeave(cat);cat.st='idle';cat.t=1.5+Math.random();cat.chase=null;
   cat.b.classList.remove('jump');void cat.b.offsetWidth;cat.b.classList.add('jump');
   heart(cat);setTimeout(()=>RM&&heart(cat),180);
   say(cat,`${cat.name} · ${ROOM_SAY[Math.floor(Math.random()*ROOM_SAY.length)]}`);
 }
 const rdist=(a,b)=>Math.hypot(a.x-b.x,(a.v-b.v)*.45);
 function callCats(toy,n){
-  let awake=RM.cats.filter(c=>c.st!=='sleep');
-  if(!awake.length){const c=RM.cats.slice().sort((a,b)=>rdist(a,toy)-rdist(b,toy))[0];wakeCat(c,'킁킁…');awake=[c]}
-  awake.sort((a,b)=>rdist(a,toy)-rdist(b,toy)).slice(0,n).forEach(c=>{c.st='chase';c.chase=toy;c.t=7})
+  let awake=RM.cats.filter(c=>['idle','walk','watch','scratch'].includes(c.st));
+  if(!awake.length){const c=RM.cats.filter(c=>c.st==='sleep').concat(RM.cats).slice().sort((a,b)=>rdist(a,toy)-rdist(b,toy))[0];wakeCat(c,'킁킁…');awake=[c]}
+  awake.sort((a,b)=>rdist(a,toy)-rdist(b,toy)).slice(0,n).forEach(c=>{furnLeave(c);c.st='chase';c.chase=toy;c.t=7})
 }
 function dropTreat(x,v){
   if(RM.treats.length>=4)return;
@@ -1217,6 +1277,7 @@ function roomTick(now){
   if(y){y.x+=y.vx*dt;y.v+=y.vv*dt;const f=Math.pow(.45,dt);y.vx*=f;y.vv*=f;
     if(y.x<.02||y.x>.98){y.vx*=-1;y.x=Math.min(.98,Math.max(.02,y.x))}if(y.v<0||y.v>1){y.vv*=-1;y.v=Math.min(1,Math.max(0,y.v))}
     y.rot+=y.vx*900*dt;place(y.el,y.x,y.v,.3,11,1);y.el.firstChild.style.transform=`rotate(${y.rot}deg)`}
+  if(RM.mouse)mouseTick(dt);
   RM.cats.forEach(c=>{
     c.t-=dt;c.blink-=dt;
     if(c.blink<0&&c.st!=='sleep'){c.blink=2.5+Math.random()*4;c.b.classList.add('blink');setTimeout(()=>c.b.classList.remove('blink'),140)}
@@ -1227,19 +1288,221 @@ function roomTick(now){
       if(d<.035){
         if(c.st==='chase'&&tg.kind==='treat'){tg.el.remove();RM.treats.splice(RM.treats.indexOf(tg),1);say(c,'냠냠!');heart(c);c.st='idle';c.t=1.5+Math.random()}
         else if(c.st==='chase'&&tg.kind==='yarn'){if(Math.hypot(tg.vx,tg.vv)<.25){tg.vx=(Math.random()<.5?-1:1)*(.35+Math.random()*.35);tg.vv=(Math.random()-.5)*.9;c.b.classList.remove('jump');void c.b.offsetWidth;c.b.classList.add('jump')}}
+        else if(c.st==='chase'&&tg.kind==='mouse')mouseFlee(c);
+        else if(c.after)furnArrive(c);
         else{c.st='idle';c.t=1+Math.random()*2.5}
       }else{const k=Math.min(1,sp*dt/d);c.x+=dx*k;c.v+=dv*k}
     }else if(c.t<0){
-      if(c.st==='sleep'){c.st='idle';c.t=1+Math.random()*2}
+      if(c.st!=='idle'){furnLeave(c);c.st='idle';c.t=1+Math.random()*2}
       else{const r=Math.random();
-        if(r<.6){c.st='walk';c.tx=.06+.88*Math.random();c.tv=Math.random()}
-        else if(r<.72){c.st='sleep';c.t=6+Math.random()*9}
+        if(r<.45&&furnPick(c)){}
+        else if(r<.75){c.st='walk';c.tx=.06+.88*Math.random();c.tv=Math.random()}
+        else if(r<.85&&!c.hold){c.st='sleep';c.t=6+Math.random()*9}
         else{c.t=1+Math.random()*2.5;if(Math.random()<.25)say(c,ROOM_SAY[Math.floor(Math.random()*ROOM_SAY.length)])}}
     }
-    const B=c.b.classList;B.toggle('walk',c.st==='walk');B.toggle('run',c.st==='chase');B.toggle('sleep',c.st==='sleep');
-    c.b.firstChild.firstChild.classList.toggle('flip',c.dir>0);place(c.b,c.x,c.v,1,10);
+    const B=c.b.classList;B.toggle('walk',c.st==='walk');B.toggle('run',c.st==='chase');B.toggle('sleep',c.st==='sleep');B.toggle('scratch',c.st==='scratch');B.toggle('hid',c.st==='box');
+    c.b.firstChild.firstChild.classList.toggle('flip',c.dir>0);if(c.st==='perch')placePerch(c);else place(c.b,c.x,c.v,1,10);
   });
   RM.raf=requestAnimationFrame(roomTick);
+}
+/* ---------- 고양이가 물어오는 단어 · 생선 · 가구 (실험판) ----------
+   하루에 한 번 + 그날 시험 연습을 끝까지 풀면 한 번 더, 고양이가 이번 주 단어 카드를 물어 둬요 (최대 FETCH_MAX장).
+   방에 들어가면 이미 물고 있어요. 영어를 보고 한글 뜻을 맞히면 생선 1마리, 틀리면 그 단어를 다음에 다시 물어와요.
+   생선으로 가구를 놓아요. 가구마다 값이 정해져 있어요 (방석 3 · 상자 4 · 어항 5 · 스크래처 6 · 창가 쿠션 7 · 태엽 쥐 8). 가구마다 고양이가 노는 방법이 있어요. */
+const FETCH_MAX=3;
+const FURN=[
+ ['cushion','폭신 방석','고양이들이 올라가서 낮잠을 자요',3],
+ ['box','종이 상자','고양이가 쏙 들어가서 고개만 내밀어요',4],
+ ['bowl','금붕어 어항','고양이들이 앞에 앉아 물고기를 구경해요',5],
+ ['scratch','스크래처','일어서서 발톱을 슥슥 갈아요',6],
+ ['perch','창가 쿠션','창턱에 올라가 바깥을 구경해요',7],
+ ['mouse','태엽 쥐','혼자 돌아다니는 쥐를 고양이들이 쫓아가요',8]];
+/* 바닥 가구 위치 (x: 가로 비율, v: 바닥 앞뒤 0~1, k: 크기) 와 고양이가 노는 자리 */
+const FPOS={cushion:{x:.27,v:.8,k:1.45},box:{x:.74,v:.72,k:1},bowl:{x:.45,v:-.06,k:.8},scratch:{x:.1,v:.3,k:.7}};
+const SPOTS={cushion:[{x:.23,v:.81},{x:.31,v:.81}],box:[{x:.74,v:.73}],bowl:[{x:.37,v:.12,dir:1},{x:.53,v:.12,dir:-1}],scratch:[{x:.17,v:.31,dir:-1}],perch:[{perch:1}]};
+const fKey=L=>`fetch:${L}`;
+const dstr=()=>today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+const hasCat=L=>Object.keys(getMedals(L)).length>0;
+const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?a:b};
+const priceOf=id=>FURN.find(x=>x[0]===id)[3];
+const canBuy=f=>FURN.some(([id,,,p])=>!f.furn.includes(id)&&f.fish>=p);
+function fetchState(L){
+  const f=Object.assign({day:'',bday:'',pend:0,fish:0,furn:[],retry:[],recent:[]},store.get(fKey(L),{}));
+  if(hasCat(L)&&f.day!==dstr()){f.day=dstr();f.pend=Math.min(FETCH_MAX,f.pend+1);store.set(fKey(L),f)}
+  return f;
+}
+function fetchBonus(L){if(!hasCat(L))return;const f=fetchState(L);if(f.bday===dstr())return;f.bday=dstr();f.pend=Math.min(FETCH_MAX,f.pend+1);store.set(fKey(L),f)}
+const roomBadge=L=>{const p=fetchState(L).pend;return p?` <i class="rbadge">💌${p}</i>`:''};
+function weekWords(L){
+  const ci=curIdx();
+  for(let j=ci;j>=0;j--){const w=getRound('reading',L,j);if(w&&w.words&&w.words.length)return{w,words:w.words,cur:j===ci}}
+  return null;
+}
+function pickWord(L,f){
+  const ww=weekWords(L);let words=ww?ww.words:[];
+  if(!words.length){const got=getMedals(L);words=((VOC&&VOC[L])||[]).filter(s=>got[s.id]).flatMap(s=>s.words)}
+  if(!words.length)return null;
+  const retry=new Set(f.retry),miss=getSet(`miss:${L}`),rec=new Set(f.recent);
+  let pool=words.filter(x=>retry.has(wkey(x)));                       /* 1. 지난번에 틀린 단어 */
+  if(!pool.length)pool=words.filter(x=>miss.has(wkey(x))&&!rec.has(wkey(x))); /* 2. 시험 연습에서 틀린 단어 */
+  if(!pool.length)pool=words.filter(x=>!rec.has(wkey(x)));
+  if(!pool.length)pool=words;
+  const x=pool[Math.floor(Math.random()*pool.length)];
+  let others=words.filter(y=>y[1]!==x[1]);
+  if(others.length<2)others=((VOC&&VOC[L])||[]).filter(s=>s.book!=='UVR').flatMap(s=>s.words).filter(y=>y[1]!==x[1]);
+  const opts=[x[1]];
+  shuffle(others.length).forEach(i=>{if(opts.length<3&&!opts.includes(others[i][1]))opts.push(others[i][1])});
+  const order=shuffle(opts.length);
+  return{x,ww,again:retry.has(wkey(x)),opts:order.map(i=>opts[i]),ans:order.indexOf(0)};
+}
+function letterText(L,ww){
+  if(!ww)return '오늘도 같이 놀아 줘서 고마워. 내일도 놀러 와 냥!';
+  const w=ww.w;
+  if(!ww.cur)return '이번 주는 단어시험이 없어서 지난 회차 단어를 가져왔어. 잊어버리지 않았지? 냥!';
+  if(w.exam)return '이번 주는 정기평가 주간이야! 지금까지 외운 단어들 다 기억나지? 응원할게 냥!';
+  const ps=getSet(`passed:${L}`),n=ww.words.length,pk=ww.words.filter(x=>ps.has(wkey(x))).length,set=w.sets[0],got=set&&getMedals(L)[set.id];
+  const tail=pk>=n?'벌써 다 맞혔구나, 최고냥!':got?'조금만 더 하면 다 맞힐 수 있어!':'다 맞히면 새 친구 고양이가 이 방에 놀러 온대!';
+  return `이번 주 단어시험 범위는 ${w.unit}이야. 시험 연습에서 ${n}개 중 ${pk}개 맞혔어. ${tail}`;
+}
+const LETTER_SVG='<svg viewBox="0 0 40 30" aria-hidden="true"><rect x="3" y="4" width="34" height="22" rx="3" fill="#fff" stroke="#c9a36d" stroke-width="2"/><path d="M3 6 L20 17 L37 6" fill="none" stroke="#ff6fa8" stroke-width="2.4"/></svg>';
+function roomFetchInit(L,demo){
+  RM.demo=!!demo;
+  RM.f=demo?{pend:2,fish:12,furn:[],retry:[],recent:[]}:fetchState(L);
+  const free=RM.cats.slice().sort(()=>Math.random()-.5);
+  for(let j=0;j<RM.f.pend&&j<free.length;j++)giveHold(free[j]);
+  if(!RM.cats.length)return;
+  RM.el.querySelector('.rbar').insertAdjacentHTML('afterbegin','<button data-r="shop">🛋️ 가구 놓기</button>');
+  RM.el.querySelector('[data-r="shop"]').onclick=e=>{e.stopPropagation();openShop()};
+  roomFurnish();roomChip();
+}
+function giveHold(c){furnLeave(c);c.hold='word';c.st='idle';c.chase=null;c.t=.5;c.b.classList.remove('sleep');const s=document.createElement('span');s.className='rhold';s.innerHTML=LETTER_SVG;c.b.querySelector('.rcb').append(s);c.b.classList.add('holding')}
+function fsave(){if(!RM.demo)store.set(fKey(RM.L),RM.f)}
+function roomChip(){
+  const n=RM.cats.filter(c=>c.hold).length,f=RM.f;
+  RM.el.querySelector('.rn').innerHTML=`${RM.cats.length}마리${RM.demo?' · 체험':''} · 🐟 ${f.fish}${n?` · 💌${n}`:''}`;
+  const sb=RM.el.querySelector('[data-r="shop"]');if(sb)sb.classList.toggle('can',canBuy(f));
+  const h=RM.el.querySelector('.rhint');if(h)h.textContent=n?'입에 편지를 물고 있는 고양이를 눌러 보세요!':'고양이를 눌러 쓰다듬고, 바닥을 누르면 간식을 놓아요';
+}
+function rmodal(html,stay){const m=document.createElement('div');m.className='rmodal';m.innerHTML=`<div class="rcard" role="dialog" aria-modal="true">${html}</div>`;RM.el.append(m);m.addEventListener('click',e=>{e.stopPropagation();if(e.target===m&&!stay)m.remove()});return m}
+function openFetch(cat){
+  const f=RM.f,L=RM.L,q=pickWord(L,f);
+  if(!q){f.pend=Math.max(0,f.pend-1);fsave();return closeHold(cat,true)}
+  f.recent=[wkey(q.x),...f.recent].slice(0,8);fsave();
+  const m=rmodal(`<div class="rch"><span class="rface">${catSvg(cat.i,true)}</span><p><b>${esc(cat.name)}</b>${jo(cat.name,'이','가')} ${q.again?'지난번 그 단어를 다시':'단어 카드를'} 물어왔어요!</p></div>
+     <div class="rword"><span>${esc(q.x[0])}</span>${canSpeak?'<button class="rspk" aria-label="발음 듣기">🔊</button>':''}</div>
+     <p class="rq">무슨 뜻일까요? 맞히면 🐟 생선 1마리!</p><div class="ropts">${q.opts.map((o,i)=>`<button data-o="${i}">${esc(o)}</button>`).join('')}</div>
+     <div class="rafter" hidden><p class="rres"></p><div class="rletter"><b>💌 ${esc(cat.name)}의 편지</b><p>${esc(letterText(L,q.ww))}</p></div><button class="rok">고마워 ${esc(cat.name)}!</button></div>`,true);
+  const card=m.firstChild;let ok=null;
+  const sp=card.querySelector('.rspk');if(sp)sp.onclick=()=>speak(q.x[0]);
+  card.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+    if(ok!==null)return;ok=+b.dataset.o===q.ans;const k=wkey(q.x);
+    f.pend=Math.max(0,f.pend-1);   /* 답했을 때 카드를 써요 (답하기 전에 방을 닫으면 카드는 그대로 남아요) */
+    if(ok){f.fish++;f.retry=f.retry.filter(r=>r!==k)}else if(!f.retry.includes(k))f.retry=[...f.retry,k].slice(-10);
+    fsave();
+    card.querySelectorAll('[data-o]').forEach(o=>{o.disabled=true;if(+o.dataset.o===q.ans)o.classList.add('ok');else if(o===b)o.classList.add('no')});
+    card.querySelector('.rres').innerHTML=ok?`정답이에요! 🐟 생선 1마리 (모은 생선 ${f.fish}마리)`:`아쉬워요. 정답은 <b>${esc(q.x[1])}</b><br><small>이 단어는 다음에 다시 물어올게요</small>`;
+    card.querySelector('.rafter').hidden=false;card.querySelector('.rok').focus();
+  });
+  card.addEventListener('click',e=>{if(e.target.closest('.rok')){m.remove();closeHold(cat,ok)}});
+  setTimeout(()=>{const o=card.querySelector('[data-o]');o&&o.focus()},30);
+}
+function closeHold(cat,ok){
+  cat.hold=null;cat.b.classList.remove('holding');const h=cat.b.querySelector('.rhold');if(h)h.remove();
+  cat.b.classList.remove('jump');void cat.b.offsetWidth;cat.b.classList.add('jump');heart(cat);setTimeout(()=>RM&&heart(cat),200);
+  say(cat,ok===false?'다음엔 맞힐 수 있어 냥!':'냥~♪');roomChip();
+  setTimeout(()=>{if(!RM)return;const held=RM.cats.filter(c=>c.hold).length;if(RM.f.pend<=held)return;
+    const c=RM.cats.filter(c=>!c.hold&&c!==cat)[0]||(!cat.hold&&cat);if(c){giveHold(c);roomChip()}},1500);
+}
+function openShop(){
+  const f=RM.f,left=FURN.length-f.furn.length;
+  const m=rmodal(`<h3 class="rsh">가구 놓기</h3><p class="rsub">모은 생선 <b>🐟 ${f.fish}마리</b> · ${left?'가구마다 값이 달라요. 어떤 가구를 놓을까요?':'가구를 모두 놓았어요!'}</p>
+   <div class="rshop">${FURN.map(([id,nm,ds,cost])=>{const own=f.furn.includes(id);return `<div class="rsi ${own?'own':''}"><span class="rsp">${furnIcon(id)}</span><div><b>${nm}</b><small>${ds}</small></div>${own?'<em>놓았어요 ✓</em>':`<button data-buy="${id}" ${f.fish<cost?'disabled':''}>🐟 ${cost}</button>`}</div>`}).join('')}</div>
+   <button class="rok wh">닫기</button>`);
+  m.firstChild.addEventListener('click',e=>{
+    if(e.target.closest('.rok')){m.remove();return}
+    const b=e.target.closest('[data-buy]');if(!b)return;const cost=priceOf(b.dataset.buy);if(f.fish<cost||f.furn.includes(b.dataset.buy))return;
+    f.fish-=cost;f.furn.push(b.dataset.buy);fsave();m.remove();roomFurnish(b.dataset.buy);roomChip();
+    /* 가장 가까운 고양이가 새 가구를 바로 써 봐요 */
+    const id=b.dataset.buy,c=RM.cats.filter(c=>['idle','walk'].includes(c.st)&&!c.hold)[0];
+    if(id==='mouse')mouseGo(true);else if(c)furnUse(c,id);
+  });
+}
+/* ---------- 가구 그림 ---------- */
+function furnSvg(id,icon,cat){
+  if(id==='box'){const head=cat!=null?catSvg(cat,true).replace('<svg viewBox="0 -8 100 112"','<svg x="22" y="-2" width="56" height="62" viewBox="0 -8 100 112"'):'';
+    return `<svg viewBox="0 -6 100 86" aria-hidden="true"><path d="M10 34 L90 34 L82 20 L18 20Z" fill="#b7834e"/>${head}<path d="M8 36 L92 36 L88 80 L12 80Z" fill="#d9a066" stroke="#b7834e" stroke-width="2"/><path d="M8 36 L-2 24 L40 24 L50 36Z M92 36 L102 24 L60 24 L50 36Z" fill="#e8b87e" stroke="#b7834e" stroke-width="2"/><path d="M30 58 h40" stroke="#b7834e" stroke-width="3" stroke-dasharray="6 4"/></svg>`}
+  return {
+    cushion:'<svg viewBox="0 0 120 50" aria-hidden="true"><ellipse cx="60" cy="32" rx="56" ry="16" fill="#ff8fa8"/><ellipse cx="60" cy="26" rx="50" ry="14" fill="#ffb3c7"/><circle cx="60" cy="26" r="3" fill="#ff6f95"/></svg>',
+    bowl:'<svg viewBox="0 0 90 100" aria-hidden="true"><rect x="10" y="62" width="70" height="8" rx="3" fill="#c98d57"/><path d="M18 70 L14 100 M72 70 L76 100" stroke="#a8743f" stroke-width="5"/><circle cx="45" cy="38" r="26" fill="#bfe9ff" stroke="#7ec8ef" stroke-width="3" opacity=".9"/><path d="M22 44 Q45 56 68 44 L66 52 Q45 66 24 52Z" fill="#7ec8ef" opacity=".6"/><g class="fish"><path d="M36 36 Q44 28 52 36 Q44 44 36 36Z M52 36 L58 31 L58 41Z" fill="#ff8a3d"/></g><rect x="25" y="10" width="40" height="6" rx="3" fill="#7ec8ef"/></svg>',
+    scratch:'<svg viewBox="0 0 60 130" aria-hidden="true"><rect x="4" y="116" width="52" height="12" rx="5" fill="#9c7bd8"/><rect x="20" y="14" width="20" height="104" fill="#e9d2a6"/><g stroke="#cfb07c" stroke-width="3"><path d="M20 26h20M20 38h20M20 50h20M20 62h20M20 74h20M20 86h20M20 98h20M20 110h20"/></g><rect x="10" y="6" width="40" height="12" rx="5" fill="#5ec3b4"/><g class="scr" stroke="#a8743f" stroke-width="2" stroke-linecap="round" opacity="0"><path d="M24 60 l4 14 M30 58 l4 14 M36 60 l3 12"/></g></svg>',
+    perch:'<svg viewBox="0 0 200 170" aria-hidden="true"><path d="M50 144 Q100 132 150 144 Q152 156 100 158 Q48 156 50 144Z" fill="#b9a3ff"/><path d="M58 146 Q100 138 142 146" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="5 5"/></svg>',
+    mouse:'<svg viewBox="0 0 60 36" aria-hidden="true"><path d="M50 26 Q60 26 58 16" stroke="#b8a0a0" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="24" rx="20" ry="11" fill="#bdbdc6"/><circle cx="14" cy="14" r="6" fill="#bdbdc6"/><circle cx="14" cy="14" r="3.5" fill="#f6a5b5"/><circle cx="12" cy="23" r="1.8" fill="#333"/><circle cx="8" cy="26" r="2" fill="#f28aa0"/><path d="M36 13 v-6 M32 7 h8" stroke="#ffc83d" stroke-width="3" stroke-linecap="round"/></svg>'
+  }[id]||'';
+}
+const furnIcon=id=>id==='perch'?furnSvg(id).replace('viewBox="0 0 200 170"','viewBox="40 120 120 46"'):furnSvg(id);
+const fpos=(e,p)=>{e.style.left=p.x*100+'%';e.style.top=(ROOM_FT+(ROOM_FB-ROOM_FT)*p.v)*100+'%';e.style.width=`calc(clamp(84px,17vw,150px) * ${((.7+.4*Math.max(0,p.v))*p.k).toFixed(3)})`};
+function roomFurnish(fresh){
+  const d=RM.el.querySelector('.rdecor');d.querySelectorAll('.rf').forEach(x=>x.remove());
+  RM.f.furn.forEach(id=>{
+    if(id==='mouse'){if(!RM.mouse)mouseInit();return}
+    const e=document.createElement('div');e.className='rf rf-'+id+(fresh===id?' fresh':'');e.innerHTML=furnSvg(id);
+    if(FPOS[id])fpos(e,FPOS[id]);
+    e.onclick=ev=>{ev.stopPropagation();furnTap(id)};d.append(e);
+  });
+  if(fresh==='mouse'&&RM.mouse)RM.mouse.el.classList.add('fresh');
+}
+function furnTap(id){
+  if(id==='box'){const c=RM.cats.find(c=>c.st==='box');if(c){petCat(c);return}}
+  if(id==='bowl'){const fs=RM.el.querySelector('.rf-bowl .fish');if(fs){fs.classList.add('fast');setTimeout(()=>fs.classList.remove('fast'),2000)}}
+  const c=RM.cats.filter(c=>['idle','walk'].includes(c.st)&&!c.hold).sort(()=>Math.random()-.5)[0];if(c)furnUse(c,id);
+}
+/* ---------- 고양이가 가구를 쓰는 방법 ---------- */
+const spotFree=(id,k)=>!RM.cats.some(c=>c.spot===id+k);
+function furnUse(c,id){
+  const sp=SPOTS[id];if(!sp)return false;const k=sp.findIndex((_,j)=>spotFree(id,j));if(k<0)return false;
+  const p=sp[k];c.spot=id+k;c.after={id,p};c.st='walk';
+  if(p.perch){const w=winFrac();c.tx=w.x;c.tv=0}else{c.tx=p.x;c.tv=p.v}
+  return true;
+}
+function furnPick(c){
+  if(c.hold||!RM.f||!RM.f.furn.length)return false;
+  const ids=RM.f.furn.filter(id=>id!=='mouse');
+  if(RM.f.furn.includes('mouse')&&Math.random()<.25&&RM.mouse&&!RM.mouse.moving){mouseGo(false);return true}
+  for(const id of ids.sort(()=>Math.random()-.5))if(furnUse(c,id))return true;
+  return false;
+}
+function furnArrive(c){
+  const {id,p}=c.after;c.after=null;if(p.dir)c.dir=p.dir;
+  if(id==='cushion'){c.st='sleep';c.t=8+Math.random()*8}
+  else if(id==='box'){c.st='box';c.t=7+Math.random()*8;setBox(c.i)}
+  else if(id==='bowl'){c.st='watch';c.t=6+Math.random()*6;say(c,'물고기다…!')}
+  else if(id==='scratch'){c.st='scratch';c.t=3+Math.random()*2;const s=RM.el.querySelector('.rf-scratch');if(s)s.classList.add('on')}
+  else if(id==='perch'){c.st='perch';c.t=9+Math.random()*8;c.b.classList.remove('jump');void c.b.offsetWidth;c.b.classList.add('jump')}
+}
+function furnLeave(c){
+  if(c.st==='box')setBox(null);
+  if(c.st==='scratch'){const s=RM.el.querySelector('.rf-scratch');if(s)s.classList.remove('on')}
+  if(c.st==='perch'){const w=winFrac();c.x=w.x;c.v=0;c.b.classList.remove('jump');void c.b.offsetWidth;c.b.classList.add('jump')}
+  c.spot=null;c.after=null;
+}
+function setBox(i){const b=RM.el.querySelector('.rf-box');if(b)b.innerHTML=furnSvg('box',false,i)}
+function winFrac(){const w=RM.el.querySelector('.rwin').getBoundingClientRect(),r=RM.el.getBoundingClientRect();return{x:(w.left+w.width/2-r.left)/r.width}}
+function placePerch(c){
+  const w=RM.el.querySelector('.rwin').getBoundingClientRect(),r=RM.el.getBoundingClientRect(),W=r.width,bw=Math.min(150,Math.max(84,W*.17)),s=.72;
+  const px=w.left-r.left+w.width/2,py=w.top-r.top+w.height*(146/170);
+  c.b.style.width=bw+'px';c.b.style.transform=`translate3d(${px-bw/2}px,${py-bw*.74}px,0) scale(${s})`;c.b.style.zIndex=5;
+}
+/* ---------- 태엽 쥐 ---------- */
+function mouseInit(){const el=document.createElement('div');el.className='rmouse';el.innerHTML=furnSvg('mouse');RM.stage.append(el);RM.mouse={el,kind:'mouse',x:.6,v:.9,tx:.6,tv:.9,moving:false,wait:4+Math.random()*6,dir:-1}}
+function mouseGo(call){const m=RM.mouse;if(!m)return;m.tx=.06+.88*Math.random();m.tv=Math.random();m.moving=true;if(call||Math.random()<.7)callCats(m,2)}
+function mouseFlee(c){const m=RM.mouse;c.b.classList.remove('jump');void c.b.offsetWidth;c.b.classList.add('jump');say(c,'잡았다…? 냥!');
+  m.tx=m.x>.5?.05+Math.random()*.3:.65+Math.random()*.3;m.tv=Math.random();m.moving=true;c.st='idle';c.t=1+Math.random();c.chase=null}
+function mouseTick(dt){
+  const m=RM.mouse;
+  if(m.moving){const dx=m.tx-m.x,dv=m.tv-m.v,d=Math.hypot(dx,dv*.45);if(Math.abs(dx)>.003)m.dir=dx>0?1:-1;
+    if(d<.01){m.moving=false;m.wait=6+Math.random()*10}else{const k=Math.min(1,.2*dt/d);m.x+=dx*k;m.v+=dv*k}}
+  else{m.wait-=dt;if(m.wait<0)mouseGo(false)}
+  place(m.el,m.x,m.v,.34,11,.55);m.el.firstChild.style.transform=m.dir>0?'scaleX(-1)':'';m.el.classList.toggle('go',m.moving);
 }
 
 VOC=VOCDATA;const gifted=gift();render();
