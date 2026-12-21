@@ -303,6 +303,72 @@ a{color:inherit}
 .catname{margin:-6px 0 0;font:400 30px "Jua",sans-serif;color:var(--s)}
 .newmedal svg{width:190px}
 .newmedal.small svg{width:110px}
+/* ---------- 고양이 방 (실험판) ---------- */
+.medals .mh .roomgo{margin:0 0 0 auto;min-height:40px;padding:8px 14px;font-size:15px;border-radius:14px;background:#ffb547!important;box-shadow:0 4px 0 #d98a1c!important;color:#4a2c00!important}
+.medals .mh{gap:10px;align-items:center}
+#room{position:fixed;inset:0;z-index:70;overflow:hidden;background:#fbe9cf;font-family:"Jua","Noto Sans KR",sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#room .rdecor,#room .rstage{position:absolute;inset:0}
+#room.night .rdecor{filter:brightness(.8) saturate(.9)}
+#room.night .rdecor::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,214,140,.28),transparent 60%)}
+.rwall{position:absolute;left:0;right:0;top:0;height:56%;background:radial-gradient(circle at 12px 12px,#f6d9ae 3px,transparent 3.6px) 0 0/44px 44px,linear-gradient(#fff4e2,#fbe3c2)}
+.rbase{position:absolute;left:0;right:0;top:56%;height:12px;background:#d9a46c;box-shadow:0 3px 0 #c48d55}
+.rfloor{position:absolute;left:0;right:0;top:calc(56% + 12px);bottom:0;background:repeating-linear-gradient(180deg,#e7b479 0 40px,#d9a066 40px 43px)}
+.rwin{position:absolute;left:6%;top:13%;width:min(34vw,250px)}
+.rframe{position:absolute;right:30%;top:18%;width:min(14vw,96px)}
+.rtower{position:absolute;right:2%;top:24%;height:42%}
+.rrug{position:absolute;left:50%;top:76%;width:min(78vw,620px);aspect-ratio:3/1;transform:translate(-50%,-50%);border-radius:50%;background:repeating-radial-gradient(#ffb8ca 0 14px,#ffd0dc 14px 28px)}
+.rplant{position:absolute;left:1%;top:40%;height:22%}
+.rbed{position:absolute;left:12%;top:64%;width:min(22vw,150px)}
+.rtop{position:absolute;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 10px}
+.rtop h2{margin:0;font:400 23px "Jua",sans-serif;color:#7a4a1f;background:#fff8ec;padding:6px 14px;border-radius:14px;box-shadow:0 3px 0 #e8c9a0}
+.rtop .rn{font:400 17px "Jua",sans-serif;color:#7a4a1f;background:#ffe2a8;padding:5px 11px;border-radius:12px}
+.rx{margin-left:auto;width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 0 #e2c39b;font-size:20px;font-weight:900;color:#7a4a1f;cursor:pointer}
+.rhint{position:absolute;left:50%;top:max(70px,calc(env(safe-area-inset-top) + 62px));transform:translateX(-50%);z-index:300;margin:0;width:max-content;max-width:92vw;text-align:center;font:400 15px "Jua",sans-serif;color:#7a4a1f;background:rgba(255,248,236,.85);padding:4px 12px;border-radius:12px;pointer-events:none}
+.rbar{position:absolute;left:0;right:0;bottom:0;z-index:300;display:flex;justify-content:center;gap:10px;padding:10px 12px max(16px,env(safe-area-inset-bottom))}
+#room button[data-r]{border:0;border-radius:16px;min-height:50px;padding:10px 16px;background:#fff;color:#7a4a1f;font:400 18px "Jua",sans-serif;box-shadow:0 4px 0 #e2c39b;cursor:pointer}
+#room button[data-r]:active{transform:translateY(4px);box-shadow:none}
+.rempty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:300;width:min(88vw,360px);background:#fff8ec;border-radius:22px;padding:20px;text-align:center;color:#6a4320;box-shadow:0 5px 0 #e8c9a0;font-family:"Noto Sans KR",sans-serif}
+.rempty p{margin:0 0 12px;line-height:1.6}.rempty b{font:400 21px "Jua",sans-serif}.rempty small{display:block;margin-top:10px;opacity:.7}
+#room .rempty button[data-r]{background:#ffb547;color:#4a2c00;box-shadow:0 4px 0 #d98a1c}
+/* 고양이 */
+.rc{position:absolute;left:0;top:0;border:0;background:none;padding:0;cursor:pointer;transform-origin:50% 95%;will-change:transform}
+.rc .cat{display:block;width:100%;height:auto;overflow:visible}
+.rcf.flip{transform:scaleX(-1)}
+.rcb{transform-origin:50% 95%}
+.rc.walk .rcb{animation:rbob .34s infinite alternate ease-in-out}
+.rc.run .rcb{animation:rbob .17s infinite alternate ease-in-out}
+@keyframes rbob{to{transform:translateY(-5%)}}
+.rc .lg{transform-box:fill-box;transform-origin:50% 0}
+.rc.walk .lg1,.rc.walk .lg4,.rc.run .lg1,.rc.run .lg4{animation:rleg .34s infinite alternate ease-in-out}
+.rc.walk .lg2,.rc.walk .lg3,.rc.run .lg2,.rc.run .lg3{animation:rleg .34s infinite alternate-reverse ease-in-out}
+.rc.run .lg{animation-duration:.17s!important}
+@keyframes rleg{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+.rc .tl{transform-box:view-box;transform-origin:138px 82px;animation:rwag 1.6s infinite alternate ease-in-out}
+@keyframes rwag{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+.rc .lids{display:none}
+.rc.sleep .lids,.rc.blink .lids{display:inline}
+.rc.sleep .lg{display:none}
+.rc.sleep .bd{transform:translateY(13px)}
+.rc.sleep .hg{transform:translate(6px,14px)}
+.rc.sleep .tl{animation-duration:4s}
+.rc.sleep .rcb{animation:rbreath 2.6s infinite ease-in-out}
+@keyframes rbreath{50%{transform:scale(1.02,.95)}}
+.rc .zz{position:absolute;left:18%;top:10%;display:none;font:400 20px "Jua",sans-serif;color:#6d7fbf;pointer-events:none}
+.rc.sleep .zz{display:block}
+.rc .zz i{position:absolute;font-style:normal;opacity:0;animation:rzz 2.7s infinite}
+.rc .zz i:nth-child(2){animation-delay:.9s}.rc .zz i:nth-child(3){animation-delay:1.8s;font-size:26px}
+@keyframes rzz{0%{opacity:0;transform:translate(0,0)}25%{opacity:1}100%{opacity:0;transform:translate(-16px,-44px)}}
+.rc.jump .rcj{animation:rjump .55s ease-out}
+@keyframes rjump{30%{transform:translateY(-26%) scale(.95,1.06)}62%{transform:translateY(0) scale(1.08,.9)}100%{transform:none}}
+.rsay{position:absolute;left:50%;bottom:92%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#5a3a1a;font:400 16px "Jua",sans-serif;padding:5px 11px;border-radius:13px;box-shadow:0 2px 0 rgba(0,0,0,.12);pointer-events:none;animation:rsay 1.8s forwards}
+@keyframes rsay{0%{opacity:0;transform:translate(-50%,8px)}12%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0}}
+.rheart{position:absolute;top:8%;color:#ff5d8f;font-size:26px;line-height:1;pointer-events:none;animation:rheart 1.3s ease-out forwards}
+@keyframes rheart{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:translateY(-60px) scale(.9)}}
+.rtreat,.ryarn{position:absolute;left:0;top:0;transform-origin:50% 100%;pointer-events:none}
+.rtreat svg,.ryarn svg{display:block;width:100%;height:auto}
+.rtreat svg{animation:rdrop .35s ease-out}
+@keyframes rdrop{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.rc.walk .rcb,.rc.run .rcb,.rc .lg,.rc .tl{animation:none!important}}
 </style>
 </head>
 <body>
@@ -776,7 +842,7 @@ function medalBoard(L,all){
     :n>=all.length?(given?'도감을 다 채우고 사탕도 다 받았어요!':'도감을 다 채웠어요!')
     :`${given?`사탕 ${given}개를 받았어요. `:''}다음 사탕까지 고양이 ${left}마리 남았어요.`;
   const cr=`<div class="candy"><div class="cdots" aria-hidden="true">${Array.from({length:slots},(_,k)=>`<span class="${k<given?'got':k<candy?'on':''}">${IC.candy}</span>`).join('')}</div><div class="ctx"><p><b>고양이 ${CANDY}마리마다 사탕 1개!</b><br>${msg}</p>${candy?`<small>받은 사탕 ${given}개 · 받을 수 있는 사탕 ${owe}개</small>`:''}${owe?`<button class="btn3 cgive" data-candy="${owe}">사탕 주기 (선생님)</button>`:''}</div></div>`;
-  return `<section class="box medals"><div class="mh"><h3>내 고양이 도감</h3><span>${n} / ${all.length}</span></div><p class="mt">시험 연습에서 챕터 단어를 한 번씩 다 맞혀 막대를 꽉 채우면 그 챕터의 고양이를 만날 수 있어요. 챕터마다 한 마리씩이에요.</p>${cr}<p class="devn"><b>고양이는 지금 이 기기에만 저장돼요.</b> 다른 폰·태블릿·컴퓨터나 다른 브라우저에서 열면 보이지 않아요. 방문 기록(캐시)을 지우거나 시크릿 모드로 열어도 사라질 수 있으니, 늘 같은 기기로 공부하세요.</p>
+  return `<section class="box medals"><div class="mh"><h3>내 고양이 도감</h3><span>${n} / ${all.length}</span><button class="btn3 roomgo" data-room>🏠 고양이 방</button></div><p class="mt">시험 연습에서 챕터 단어를 한 번씩 다 맞혀 막대를 꽉 채우면 그 챕터의 고양이를 만날 수 있어요. 챕터마다 한 마리씩이에요.</p>${cr}<p class="devn"><b>고양이는 지금 이 기기에만 저장돼요.</b> 다른 폰·태블릿·컴퓨터나 다른 브라우저에서 열면 보이지 않아요. 방문 기록(캐시)을 지우거나 시크릿 모드로 열어도 사라질 수 있으니, 늘 같은 기기로 공부하세요.</p>
    <div class="mgrid">${all.map(x=>{const i=catIndex(L,x.id),on=!!got[x.id];return `<button class="medal ${on?'on':''}" data-medal="${esc(x.id)}" aria-label="${esc(lab(x))} ${on?catName(i):'아직 못 만남'}">${catSvg(i,on)}<b>${on?esc(catName(i)):'???'}</b><small>${esc(lab(x).replace('Chapter ','Ch.'))}</small></button>`}).join('')}</div></section>`;
 }
 const toast=m=>{const el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),4500)};
@@ -1019,6 +1085,7 @@ app.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){const v=g.dataset.go;st.prac=null;location.hash=v;if(!v)render();window.scrollTo(0,0);return}
   const sl=e.target.closest('[data-sel]');if(sl){st.sel=+sl.dataset.sel;st.prac=null;render();return}
   const pr=e.target.closest('[data-prac]');if(pr){openPrac(pr.dataset.prac);return}
+  const rmb=e.target.closest('[data-room]');if(rmb&&st.cx){openRoom(st.cx.L);return}
   const cg=e.target.closest('[data-candy]');if(cg&&st.cx){candyDlg(st.cx.L,+cg.dataset.candy);return}
   const md2=e.target.closest('[data-medal]');if(md2&&st.cx){const L=st.cx.L,got=getMedals(L),id=md2.dataset.medal,w=getRound(st.cx.s,L,st.sel),set=w&&w.all.find(x=>x.id===id);if(!set)return;
     if(got[id]){const d=got[id].split('-');toast(`${catName(catIndex(L,id))} · ${lab(set)} · ${+d[1]}/${+d[2]}에 만났어요`)}
@@ -1045,6 +1112,136 @@ function gift(){
     if(ch){store.set(medalKey(L),got);store.set(pk,[...ps]);any=true}});
   store.set('gift:move',1);return any;
 }
+/* ---------- 고양이 방 (실험판): 도감에서 만난 고양이들이 방에서 놀아요 ---------- */
+const ROOM_SAY=['냐옹~','야옹!','골골골…','냥!','미야~','♪','냐아~'];
+const ROOM_FT=.62,ROOM_FB=.9; /* 바닥에서 고양이가 다닐 수 있는 높이 범위 (화면 높이 비율) */
+let RM=null;
+function roomCat(i){
+  const c=CATS[i%12],out='rgba(0,0,0,.14)';
+  const lids=`<g class="lids"><ellipse cx="35" cy="56" rx="9" ry="10" fill="${c.f}"/><ellipse cx="65" cy="56" rx="9" ry="10" fill="${c.f}"/><path d="M28 58 q7 5 14 0 M58 58 q7 5 14 0" stroke="#3c3c3c" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>`;
+  const head=catSvg(i,true).replace('<svg viewBox="0 -8 100 112"','<svg x="12" y="12" width="74" height="83" viewBox="0 -8 100 112"').replace(/<\/svg>\s*$/,lids+'</svg>');
+  const leg=c.p==='point'?c.d:c.p==='tux'?'#fff':c.f,tail=c.p==='point'?c.d:c.f;
+  let pat='';
+  if(c.p==='tabby')pat=`<g stroke="${c.d}" stroke-width="5" stroke-linecap="round"><path d="M76 62v13M92 60v15M108 62v13"/></g>`;
+  if(c.p==='calico')pat=`<circle cx="80" cy="68" r="15" fill="${c.d}"/><circle cx="118" cy="80" r="14" fill="${c.d2}"/>`;
+  if(c.p==='tortie')pat=`<circle cx="84" cy="70" r="12" fill="${c.d}"/><circle cx="116" cy="88" r="10" fill="${c.d}"/>`;
+  if(c.p==='tux')pat=`<ellipse cx="80" cy="98" rx="26" ry="14" fill="${c.d}"/>`;
+  if(c.p==='spots')pat=`<g fill="${c.d}"><ellipse cx="76" cy="72" rx="5" ry="3.5"/><ellipse cx="95" cy="66" rx="4.5" ry="3"/><ellipse cx="113" cy="74" rx="5" ry="3.5"/><ellipse cx="102" cy="88" rx="4" ry="3"/><ellipse cx="84" cy="90" rx="4" ry="3"/></g>`;
+  const L=(x,k)=>`<rect class="lg lg${k}" x="${x}" y="90" width="12" height="24" rx="6" fill="${leg}" stroke="${out}" stroke-width="2"/>`;
+  return `<svg class="cat" viewBox="0 0 160 124" aria-hidden="true"><defs><clipPath id="rb${i}"><ellipse cx="96" cy="84" rx="46" ry="25"/></clipPath></defs>
+   <ellipse cx="96" cy="117" rx="52" ry="6" fill="rgba(0,0,0,.13)"/>
+   <g class="bd"><path class="tl" d="M138 82 Q162 62 150 34" stroke="${tail}" stroke-width="11" fill="none" stroke-linecap="round"/>${L(112,3)}${L(126,4)}
+   <ellipse cx="96" cy="84" rx="46" ry="25" fill="${c.f}" stroke="${out}" stroke-width="2"/><g clip-path="url(#rb${i})">${pat}</g><ellipse cx="68" cy="84" rx="22" ry="21" fill="${c.p==='tux'?c.d:c.f}"/>${L(62,1)}${L(78,2)}</g>
+   <g class="hg">${head}</g></svg>`;
+}
+function roomDecor(night){
+  const sky=night?'<stop offset="0" stop-color="#1d2a5a"/><stop offset="1" stop-color="#4a5a9a"/>':'<stop offset="0" stop-color="#8fd8ff"/><stop offset="1" stop-color="#e3f7ff"/>';
+  const inSky=night?'<circle cx="140" cy="48" r="16" fill="#fff6c8"/><circle cx="148" cy="42" r="14" fill="#2a3a72"/><g fill="#fff"><circle cx="50" cy="40" r="2"/><circle cx="86" cy="70" r="1.6"/><circle cx="64" cy="100" r="1.8"/><circle cx="120" cy="96" r="1.5"/><circle cx="160" cy="110" r="2"/></g>'
+    :'<circle cx="146" cy="46" r="17" fill="#ffd54a"/><g fill="#fff"><ellipse cx="62" cy="56" rx="22" ry="9"/><ellipse cx="78" cy="50" rx="14" ry="10"/><ellipse cx="128" cy="104" rx="20" ry="8"/></g>';
+  return `<div class="rwall"></div><div class="rbase"></div><div class="rfloor"></div>
+  <svg class="rwin" viewBox="0 0 200 170" aria-hidden="true"><defs><linearGradient id="rsky" x1="0" y1="0" x2="0" y2="1">${sky}</linearGradient></defs>
+   <rect x="14" y="10" width="172" height="140" rx="10" fill="url(#rsky)"/>${inSky}
+   <rect x="14" y="10" width="172" height="140" rx="10" fill="none" stroke="#fff" stroke-width="10"/><path d="M100 10v140M14 80h172" stroke="#fff" stroke-width="7"/>
+   <path d="M6 4 Q40 4 46 30 Q30 90 40 152 L6 152Z" fill="#ff9fbc"/><path d="M194 4 Q160 4 154 30 Q170 90 160 152 L194 152Z" fill="#ff9fbc"/>
+   <rect x="0" y="0" width="200" height="9" rx="4" fill="#c98d57"/><rect x="4" y="150" width="192" height="14" rx="5" fill="#e8c28f"/></svg>
+  <svg class="rframe" viewBox="0 0 100 80" aria-hidden="true"><rect x="3" y="3" width="94" height="74" rx="6" fill="#fffdf6" stroke="#c98d57" stroke-width="6"/><path d="M28 40 Q46 22 66 40 Q46 58 28 40Z M66 40 L80 30 L80 50Z" fill="#6cc3ff"/><circle cx="38" cy="38" r="3" fill="#24323f"/></svg>
+  <svg class="rtower" viewBox="0 0 120 230" aria-hidden="true"><rect x="22" y="200" width="86" height="22" rx="8" fill="#9c7bd8"/><rect x="52" y="40" width="18" height="164" fill="#e9d2a6"/><g stroke="#cfb07c" stroke-width="3"><path d="M52 60h18M52 72h18M52 84h18M52 140h18M52 152h18M52 164h18M52 176h18"/></g>
+   <rect x="6" y="110" width="74" height="16" rx="7" fill="#5ec3b4"/><rect x="40" y="28" width="76" height="16" rx="7" fill="#ff8fa8"/><path d="M86 44v34" stroke="#c98d57" stroke-width="2"/><circle cx="86" cy="82" r="8" fill="#ffc83d"/></svg>
+  <div class="rrug"></div>
+  <svg class="rplant" viewBox="0 0 80 120" aria-hidden="true"><g fill="#4bb36a"><ellipse cx="40" cy="40" rx="10" ry="30"/><ellipse cx="22" cy="54" rx="9" ry="24" transform="rotate(-30 22 54)"/><ellipse cx="58" cy="54" rx="9" ry="24" transform="rotate(30 58 54)"/></g><path d="M18 76h44l-6 40H24Z" fill="#e2805a"/><rect x="14" y="72" width="52" height="10" rx="4" fill="#c96a46"/></svg>
+  <svg class="rbed" viewBox="0 0 120 50" aria-hidden="true"><ellipse cx="60" cy="30" rx="58" ry="20" fill="#7aa8ff"/><ellipse cx="60" cy="26" rx="44" ry="13" fill="#c9dbff"/></svg>`;
+}
+function openRoom(L,demo){
+  closeRoom();
+  const sets=((VOC&&VOC[L])||[]).filter(s=>s.book!=='UVR'),got=getMedals(L);
+  const ids=demo?sets.slice(0,8).map(s=>s.id):sets.filter(s=>got[s.id]).map(s=>s.id);
+  const hr=new Date().getHours(),night=hr>=19||hr<6;
+  const el=document.createElement('div');el.id='room';el.className=night?'night':'';el.setAttribute('role','dialog');el.setAttribute('aria-label','고양이 방');
+  el.innerHTML=`<div class="rdecor">${roomDecor(night)}</div><div class="rstage"></div>
+   <div class="rtop"><h2>내 고양이 방</h2><span class="rn">${ids.length}마리${demo?' · 체험':''}</span><button class="rx" aria-label="방에서 나가기">✕</button></div>
+   ${ids.length?`<p class="rhint">고양이를 눌러 쓰다듬고, 바닥을 누르면 간식을 놓아요</p>`:''}
+   <div class="rbar">${ids.length?'<button data-r="yarn">🧶 털실 굴리기</button><button data-r="wake">🔔 모두 깨우기</button>':''}</div>
+   ${ids.length?'':`<div class="rempty"><p><b>아직 방에 고양이가 없어요</b><br>시험 연습에서 챕터 단어를 다 맞히면 고양이가 이 방으로 놀러 와요.</p><button data-r="demo">체험용 고양이 구경하기</button><small>체험용 고양이는 저장되지 않아요.</small></div>`}`;
+  document.body.append(el);document.body.style.overflow='hidden';
+  const stage=el.querySelector('.rstage');
+  RM={el,stage,L,cats:[],treats:[],yarn:null,last:performance.now(),raf:0};
+  ids.forEach((id,k)=>{const i=catIndex(L,id),b=document.createElement('button');b.className='rc';b.setAttribute('aria-label',catName(i));
+    b.innerHTML=`<div class="rcj"><div class="rcf"><div class="rcb">${roomCat(i)}</div></div></div><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>`;
+    stage.append(b);
+    const cat={b,i,name:catName(i),x:.08+.84*Math.random(),v:Math.random(),tx:0,tv:0,st:'idle',t:.3+Math.random()*2,dir:Math.random()<.5?-1:1,blink:2+Math.random()*4,chase:null};
+    if(Math.random()<.2){cat.st='sleep';cat.t=4+Math.random()*8}
+    b.onclick=e=>{e.stopPropagation();petCat(cat)};RM.cats.push(cat)});
+  el.querySelector('.rx').onclick=closeRoom;
+  el.querySelector('.rbar').onclick=e=>{const a=e.target.closest('[data-r]');if(!a)return;e.stopPropagation();if(a.dataset.r==='yarn')throwYarn();else RM.cats.forEach(c=>{if(c.st==='sleep')wakeCat(c,'냥?!')})};
+  const dm=el.querySelector('[data-r="demo"]');if(dm)dm.onclick=e=>{e.stopPropagation();openRoom(L,true)};
+  el.addEventListener('click',e=>{if(!RM||e.target.closest('button'))return;const r=el.getBoundingClientRect(),fy=(e.clientY-r.top)/r.height;
+    if(fy<ROOM_FT-.03||fy>ROOM_FB+.04||!RM.cats.length)return;dropTreat((e.clientX-r.left)/r.width,Math.min(1,Math.max(0,(fy-ROOM_FT)/(ROOM_FB-ROOM_FT))))});
+  document.addEventListener('keydown',roomKey);window.addEventListener('hashchange',closeRoom);
+  RM.raf=requestAnimationFrame(roomTick);
+  setTimeout(()=>el.querySelector('.rx').focus(),30);
+}
+function closeRoom(){if(!RM)return;cancelAnimationFrame(RM.raf);RM.el.remove();RM=null;document.body.style.overflow='';document.removeEventListener('keydown',roomKey);window.removeEventListener('hashchange',closeRoom)}
+function roomKey(e){if(e.key==='Escape')closeRoom()}
+function say(cat,txt){const s=document.createElement('span');s.className='rsay';s.textContent=txt;cat.b.append(s);setTimeout(()=>s.remove(),1800)}
+function heart(cat){const h=document.createElement('span');h.className='rheart';h.textContent='♥';h.style.left=(35+Math.random()*30)+'%';cat.b.append(h);setTimeout(()=>h.remove(),1300)}
+function wakeCat(cat,txt){cat.st='idle';cat.t=1+Math.random();cat.b.classList.remove('sleep');say(cat,txt)}
+function petCat(cat){
+  if(cat.st==='sleep'){wakeCat(cat,'냥…?');return}
+  cat.st='idle';cat.t=1.5+Math.random();cat.chase=null;
+  cat.b.classList.remove('jump');void cat.b.offsetWidth;cat.b.classList.add('jump');
+  heart(cat);setTimeout(()=>RM&&heart(cat),180);
+  say(cat,`${cat.name} · ${ROOM_SAY[Math.floor(Math.random()*ROOM_SAY.length)]}`);
+}
+const rdist=(a,b)=>Math.hypot(a.x-b.x,(a.v-b.v)*.45);
+function callCats(toy,n){
+  let awake=RM.cats.filter(c=>c.st!=='sleep');
+  if(!awake.length){const c=RM.cats.slice().sort((a,b)=>rdist(a,toy)-rdist(b,toy))[0];wakeCat(c,'킁킁…');awake=[c]}
+  awake.sort((a,b)=>rdist(a,toy)-rdist(b,toy)).slice(0,n).forEach(c=>{c.st='chase';c.chase=toy;c.t=7})
+}
+function dropTreat(x,v){
+  if(RM.treats.length>=4)return;
+  const el=document.createElement('div');el.className='rtreat';el.innerHTML='<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M6 15 Q22 2 40 15 Q22 28 6 15Z M40 15 L54 6 L54 24Z" fill="#ff9d5c" stroke="#e0733a" stroke-width="2"/><circle cx="15" cy="13" r="2.4" fill="#3c3c3c"/></svg>';
+  RM.stage.append(el);const t={x:Math.min(.97,Math.max(.03,x)),v,el,kind:'treat'};RM.treats.push(t);place(t.el,t.x,t.v,.32,1,.5);callCats(t,2);
+}
+function throwYarn(){
+  if(!RM.cats.length)return;
+  if(!RM.yarn){const el=document.createElement('div');el.className='ryarn';el.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#ff6fa8"/><g stroke="#d6457f" stroke-width="2.2" fill="none"><path d="M6 14 Q20 24 34 12M5 24 Q20 30 35 22M12 6 Q20 22 14 36M26 4 Q18 20 28 36"/></g></svg>';RM.stage.append(el);RM.yarn={el,kind:'yarn',rot:0}}
+  const y=RM.yarn,fromL=Math.random()<.5;Object.assign(y,{x:fromL?.02:.98,v:Math.random(),vx:(fromL?1:-1)*(.55+Math.random()*.3),vv:(Math.random()-.5)*.8});
+  callCats(y,3);
+}
+function place(el,x,v,size,z,a){const W=RM.el.clientWidth,H=RM.el.clientHeight,bw=Math.min(150,Math.max(84,W*.17)),s=(.7+.4*v),py=H*(ROOM_FT+(ROOM_FB-ROOM_FT)*v);
+  el.style.width=bw*size+'px';el.style.transform=`translate3d(${x*W-bw*size/2}px,${py-bw*size*(a||.74)}px,0) scale(${s})`;el.style.zIndex=Math.round(v*100)+(z||10)}
+function roomTick(now){
+  if(!RM)return;const dt=Math.min(.05,(now-RM.last)/1000);RM.last=now;
+  const y=RM.yarn;
+  if(y){y.x+=y.vx*dt;y.v+=y.vv*dt;const f=Math.pow(.45,dt);y.vx*=f;y.vv*=f;
+    if(y.x<.02||y.x>.98){y.vx*=-1;y.x=Math.min(.98,Math.max(.02,y.x))}if(y.v<0||y.v>1){y.vv*=-1;y.v=Math.min(1,Math.max(0,y.v))}
+    y.rot+=y.vx*900*dt;place(y.el,y.x,y.v,.3,11,1);y.el.firstChild.style.transform=`rotate(${y.rot}deg)`}
+  RM.cats.forEach(c=>{
+    c.t-=dt;c.blink-=dt;
+    if(c.blink<0&&c.st!=='sleep'){c.blink=2.5+Math.random()*4;c.b.classList.add('blink');setTimeout(()=>c.b.classList.remove('blink'),140)}
+    if(c.st==='chase'&&(!c.chase||(c.chase.kind==='treat'&&!RM.treats.includes(c.chase))||c.t<0)){c.st='idle';c.t=.6+Math.random();c.chase=null}
+    if(c.st==='walk'||c.st==='chase'){
+      const tg=c.st==='chase'?c.chase:{x:c.tx,v:c.tv},dx=tg.x-c.x,dv=tg.v-c.v,d=Math.hypot(dx,dv*.45),sp=c.st==='chase'?.3:.07;
+      if(Math.abs(dx)>.004)c.dir=dx>0?1:-1;
+      if(d<.035){
+        if(c.st==='chase'&&tg.kind==='treat'){tg.el.remove();RM.treats.splice(RM.treats.indexOf(tg),1);say(c,'냠냠!');heart(c);c.st='idle';c.t=1.5+Math.random()}
+        else if(c.st==='chase'&&tg.kind==='yarn'){if(Math.hypot(tg.vx,tg.vv)<.25){tg.vx=(Math.random()<.5?-1:1)*(.35+Math.random()*.35);tg.vv=(Math.random()-.5)*.9;c.b.classList.remove('jump');void c.b.offsetWidth;c.b.classList.add('jump')}}
+        else{c.st='idle';c.t=1+Math.random()*2.5}
+      }else{const k=Math.min(1,sp*dt/d);c.x+=dx*k;c.v+=dv*k}
+    }else if(c.t<0){
+      if(c.st==='sleep'){c.st='idle';c.t=1+Math.random()*2}
+      else{const r=Math.random();
+        if(r<.6){c.st='walk';c.tx=.06+.88*Math.random();c.tv=Math.random()}
+        else if(r<.72){c.st='sleep';c.t=6+Math.random()*9}
+        else{c.t=1+Math.random()*2.5;if(Math.random()<.25)say(c,ROOM_SAY[Math.floor(Math.random()*ROOM_SAY.length)])}}
+    }
+    const B=c.b.classList;B.toggle('walk',c.st==='walk');B.toggle('run',c.st==='chase');B.toggle('sleep',c.st==='sleep');
+    c.b.firstChild.firstChild.classList.toggle('flip',c.dir>0);place(c.b,c.x,c.v,1,10);
+  });
+  RM.raf=requestAnimationFrame(roomTick);
+}
+
 VOC=VOCDATA;const gifted=gift();render();
 if(gifted)setTimeout(()=>toast('새 주소 기념 선물! 이번 주까지의 고양이를 모두 받았어요. 고양이 도감에서 확인해 보세요.'),600);
 }
