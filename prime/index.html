@@ -430,6 +430,7 @@ a{color:inherit}
 .rf.fresh::after{content:"✨";position:absolute;right:-10px;top:-14px;font-size:22px;animation:rsay 2s forwards}
 .rbar{flex-wrap:wrap}
 </style>
+<script data-goatcounter="https://theopen-suji.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <main id="app"><div class="wrap"><div class="hello"><h1>불러오는 중…</h1></div></div></main>
@@ -1315,6 +1316,8 @@ function roomTick(now){
    방에 들어가면 이미 물고 있어요. 영어를 보고 한글 뜻을 맞히면 생선 1마리, 틀리면 그 단어를 다음에 다시 물어와요.
    생선으로 가구를 놓아요. 가구마다 값이 정해져 있어요 (방석 3 · 상자 4 · 어항 5 · 스크래처 6 · 창가 쿠션 7 · 태엽 쥐 8). 가구마다 고양이가 노는 방법이 있어요. */
 const FETCH_MAX=3;
+/* 방문 통계 (GoatCounter, 개인정보 없이 횟수만): 고양이 방 열기 · 단어 카드 · 시험 연습 완료 · 가구 */
+const gcEv=n=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'event/'+(location.pathname.includes('/prime')?'prime/':'')+n,title:n,event:true})}catch(e){}};
 const FURN=[
  ['cushion','폭신 방석','고양이들이 올라가서 낮잠을 자요',3],
  ['box','종이 상자','고양이가 쏙 들어가서 고개만 내밀어요',4],
@@ -1336,7 +1339,7 @@ function fetchState(L){
   if(hasCat(L)&&f.day!==dstr()){f.day=dstr();f.pend=Math.min(FETCH_MAX,f.pend+1);store.set(fKey(L),f)}
   return f;
 }
-function fetchBonus(L){if(!hasCat(L))return;const f=fetchState(L);if(f.bday===dstr())return;f.bday=dstr();f.pend=Math.min(FETCH_MAX,f.pend+1);store.set(fKey(L),f)}
+function fetchBonus(L){gcEv('quiz-done');if(!hasCat(L))return;const f=fetchState(L);if(f.bday===dstr())return;f.bday=dstr();f.pend=Math.min(FETCH_MAX,f.pend+1);store.set(fKey(L),f)}
 const roomBadge=L=>{const p=fetchState(L).pend;return p?` <i class="rbadge">💌${p}</i>`:''};
 function weekWords(L){
   const ci=curIdx();
@@ -1371,7 +1374,7 @@ function letterText(L,ww){
 }
 const LETTER_SVG='<svg viewBox="0 0 40 30" aria-hidden="true"><rect x="3" y="4" width="34" height="22" rx="3" fill="#fff" stroke="#c9a36d" stroke-width="2"/><path d="M3 6 L20 17 L37 6" fill="none" stroke="#ff6fa8" stroke-width="2.4"/></svg>';
 function roomFetchInit(L){
-  RM.f=fetchState(L);
+  RM.f=fetchState(L);gcEv('cat-room');
   const free=RM.cats.slice().sort(()=>Math.random()-.5);
   for(let j=0;j<RM.f.pend&&j<free.length;j++)giveHold(free[j]);
   if(!RM.cats.length)return;
@@ -1400,6 +1403,7 @@ function openFetch(cat){
   const sp=card.querySelector('.rspk');if(sp)sp.onclick=()=>speak(q.x[0]);
   card.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
     if(ok!==null)return;ok=+b.dataset.o===q.ans;const k=wkey(q.x);
+    gcEv(ok?'word-card-right':'word-card-wrong');
     f.pend=Math.max(0,f.pend-1);   /* 답했을 때 카드를 써요 (답하기 전에 방을 닫으면 카드는 그대로 남아요) */
     if(ok){f.fish++;f.retry=f.retry.filter(r=>r!==k)}else if(!f.retry.includes(k))f.retry=[...f.retry,k].slice(-10);
     fsave();
@@ -1425,7 +1429,7 @@ function openShop(){
   m.firstChild.addEventListener('click',e=>{
     if(e.target.closest('.rok')){m.remove();return}
     const b=e.target.closest('[data-buy]');if(!b)return;const cost=priceOf(b.dataset.buy);if(f.fish<cost||f.furn.includes(b.dataset.buy))return;
-    f.fish-=cost;f.furn.push(b.dataset.buy);fsave();m.remove();roomFurnish(b.dataset.buy);roomChip();
+    gcEv('furniture-'+b.dataset.buy);f.fish-=cost;f.furn.push(b.dataset.buy);fsave();m.remove();roomFurnish(b.dataset.buy);roomChip();
     /* 가장 가까운 고양이가 새 가구를 바로 써 봐요 */
     const id=b.dataset.buy,c=RM.cats.filter(c=>['idle','walk'].includes(c.st)&&!c.hold)[0];
     if(id==='mouse')mouseGo(true);else if(c)furnUse(c,id);
