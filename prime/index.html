@@ -429,6 +429,21 @@ a{color:inherit}
 .fresh{animation:rpop .6s ease-out}
 .rf.fresh::after{content:"✨";position:absolute;right:-10px;top:-14px;font-size:22px;animation:rsay 2s forwards}
 .rbar{flex-wrap:wrap}
+/* ---------- 새 소식: 고양이 방 안내 ---------- */
+.newsb{display:flex;align-items:center;gap:12px;width:100%;margin:18px 0;padding:12px 14px;border:0;border-radius:18px;background:#ffe2a8;color:#4a2c00;box-shadow:0 4px 0 #e0b25a;text-align:left}
+.newsb:active{transform:translateY(4px);box-shadow:none}
+.newsb .nci{flex:none;width:50px}.newsb .nci svg{display:block;width:100%;height:auto}
+.newsb .nct{flex:1;display:grid;gap:2px}.newsb b{font-size:17px;line-height:1.3}.newsb small{font-size:14px;font-weight:700}
+.newsb i{display:inline-block;padding:1px 7px;border-radius:8px;background:#d23838;color:#fff;font-style:normal;font-size:12px;vertical-align:2px}
+.newsb>svg{flex:none}
+.newsc{width:min(380px,100%);max-height:calc(100vh - 40px);overflow:auto;text-align:center}
+.newsc .ncs{display:flex;justify-content:center;gap:6px}.newsc .ncs svg{width:72px;height:auto}
+.newsc h3{font-size:24px}
+.newsc ul{list-style:none;margin:4px 0;padding:12px 14px;border-radius:16px;background:var(--panel);display:grid;gap:8px;text-align:left;font-weight:700;font-size:15px}
+.newsc li{display:flex;gap:10px}
+.newsc .btn3{background:#ffb547;box-shadow:0 4px 0 #d98a1c;color:#4a2c00}
+.newsc .nlater{border:0;background:none;min-height:44px;font-weight:800;color:var(--mute)}
+.newsc .nwh{color:var(--mute);font-size:13px}
 </style>
 <script data-goatcounter="https://theopen-suji.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -957,7 +972,7 @@ function home(){
      <button class="tile r" data-go="reading"><span class="tic">${IC.book}</span><b>독해</b><small>독해 · 프렙 · 단어카드</small></button>
      <button class="tile g" data-go="grammar"><span class="tic">${IC.abc}</span><b>문법</b><small>문법 · UVR</small></button>
    </div>
-   ${examBanner(ci)}</div>`;
+   ${newsStrip()}${examBanner(ci)}</div>`;
 }
 
 function levels(s){
@@ -1141,7 +1156,7 @@ function render(){
   if(!h){st.ctx=null;st.cx=null;home()}
   else if(SUBJ[h]){st.ctx=null;st.cx=null;levels(h)}
   else{const[s,L]=h.split('-');SUBJ[s]&&L?level(s,L):home()}
-  overlay();
+  overlay();newsPop();
 }
 app.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){const v=g.dataset.go;st.prac=null;location.hash=v;if(!v)render();window.scrollTo(0,0);return}
@@ -1215,7 +1230,7 @@ function roomDecor(night){
   <svg class="rbed" viewBox="0 0 120 50" aria-hidden="true"><ellipse cx="60" cy="30" rx="58" ry="20" fill="#7aa8ff"/><ellipse cx="60" cy="26" rx="44" ry="13" fill="#c9dbff"/></svg>`;
 }
 function openRoom(L){
-  closeRoom();
+  closeRoom();newsVisit();
   const sets=((VOC&&VOC[L])||[]).filter(s=>s.book!=='UVR'),got=getMedals(L);
   const ids=sets.filter(s=>got[s.id]).map(s=>s.id);
   const hr=new Date().getHours(),night=hr>=19||hr<6;
@@ -1512,6 +1527,33 @@ function mouseTick(dt){
   else{m.wait-=dt;if(m.wait<0)mouseGo(false)}
   place(m.el,m.x,m.v,.34,11,.55);m.el.firstChild.style.transform=m.dir>0?'scaleX(-1)':'';m.el.classList.toggle('go',m.moving);
 }
+
+/* ---------- 새 소식: 고양이 방 안내 ----------
+   레벨 페이지에 처음 들어오면 안내 창을 한 번 띄워요 (기기마다 한 번).
+   방에 한 번이라도 들어가 보기 전까지는 첫 화면에 NEW 띠가 남아 있어요. 안내 창을 이미 봤다면, 띠를 누르고 레벨을 고를 때 바로 방이 열려요. */
+let newsGo=false;
+const newsBeen=()=>!!store.get('news:room:been',0)||LV.some(L=>(store.get(fKey(L),{}).recent||[]).length>0);
+const newsVisit=()=>store.set('news:room:been',1);
+const newsStrip=()=>newsBeen()?'':`<button class="newsb" data-go="reading" data-news><span class="nci">${catSvg(0,true)}</span><span class="nct"><b><i>NEW</i> 고양이 방이 생겼어요!</b><small>내 레벨을 고르면 놀러 갈 수 있어요</small></span>${IC.next}</button>`;
+function newsPop(){
+  const old=document.getElementById('newsd');if(old)old.remove();
+  if(!st.cx){if(!location.hash.slice(1))newsGo=false;return}
+  const go=newsGo;newsGo=false;
+  if(st.prac||newsBeen())return;
+  if(store.get('news:room:seen',0)){if(go)openRoom(st.cx.L);return}
+  const L=st.cx.L,got=getMedals(L),mine=((VOC&&VOC[L])||[]).filter(s=>got[s.id]).slice(0,3).map(s=>catIndex(L,s.id)),n=Object.keys(got).length;
+  const d=document.createElement('div');d.className='cdlg';d.id='newsd';
+  d.innerHTML=`<div class="cbox newsc" role="dialog" aria-modal="true" aria-labelledby="nwt"><div class="ncs">${(mine.length?mine:[0,1,2]).map(i=>catSvg(i,true)).join('')}</div>
+   <h3 id="nwt">고양이 방이 생겼어요!</h3><p class="nsub">${n?`도감에서 만난 고양이 ${n}마리가 방에서 기다리고 있어요.`:'시험 연습에서 챕터 단어를 다 맞히면 고양이가 방으로 놀러 와요.'}</p>
+   <ul><li><span>💌</span>고양이가 물어온 단어 카드의 뜻을 맞혀요</li><li><span>🐟</span>맞히면 생선을 1마리 받아요</li><li><span>🛋️</span>생선을 모아 방에 가구를 놓아요</li></ul>
+   <button class="btn3" data-n="go">🏠 놀러 가기</button><button class="nlater" data-n="x">나중에 갈래요</button><small class="nwh">고양이 도감 옆 <b>🏠 고양이 방</b> 버튼으로 언제든 갈 수 있어요.</small></div>`;
+  const close=()=>{d.remove();document.removeEventListener('keydown',esc)},esc=e=>{if(e.key==='Escape')close()};
+  document.addEventListener('keydown',esc);
+  d.onclick=e=>{const b=e.target.closest('[data-n]');if(b||e.target===d){close();if(b&&b.dataset.n==='go')openRoom(L)}};
+  document.body.append(d);store.set('news:room:seen',1);
+  setTimeout(()=>{const b=d.querySelector('[data-n="go"]');b&&b.focus({preventScroll:true})},30);
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-news]'))newsGo=true},true);
 
 /* ---------- 시험 연습 잠금 ----------
    시험 연습(= 고양이 보상)은 지난 회차 · 이번 회차 · 다음 단어시험 회차까지만 열려 있어요.
